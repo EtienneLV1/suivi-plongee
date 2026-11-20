@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C8102E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#8F0B21" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Suivi plongée">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Mon suivi de plongée</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2F2;--card:#fff;--ink:#221C1D;--mut:#6E6466;--line:#E2DADB;--teal:#C8102E;--tealbg:#ECE6E7;--red:#C8102E;--redbg:#FBE3E7;--ok:#2E7D4F;--okbg:#DDF0E4;--head:#C8102E;--say:#2B2324;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141011;--card:#1E1819;--ink:#F2EDED;--mut:#A99D9F;--line:#3A3032;--teal:#EE4058;--tealbg:#2C2425;--red:#FF6B80;--redbg:#3D1620;--ok:#6CCB92;--okbg:#14352290;--head:#8F0B21;--say:#0E0A0B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141011;--card:#1E1819;--ink:#F2EDED;--mut:#A99D9F;--line:#3A3032;--teal:#EE4058;--tealbg:#2C2425;--red:#FF6B80;--redbg:#3D1620;--ok:#6CCB92;--okbg:#14352290;--head:#8F0B21;--say:#0E0A0B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{-webkit-tap-highlight-color:transparent;margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+header{background:var(--head);color:#fff;padding:18px 18px 0}
+header h1{margin:0;font:700 28px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.2px}
+header p{margin:4px 0 14px;color:rgba(255,255,255,.85);font-size:14px}
+nav{display:flex;gap:2px;max-width:720px;margin:0 auto}
+nav button{flex:1;background:transparent;border:0;color:rgba(255,255,255,.72);font:600 15px Barlow,sans-serif;padding:12px 4px;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-selected="true"]{color:#fff;border-color:#fff}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header .in{max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font:700 22px/1.2 "Barlow Condensed",Barlow,sans-serif;margin:0 0 10px}
+h3{font:600 16px Barlow,sans-serif;margin:14px 0 4px}
+label{display:block;font-weight:500;margin:10px 0 4px;font-size:14px}
+input,select,textarea{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+input:not([type=checkbox]):not([type=radio]),select{min-height:46px}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+textarea{resize:vertical}
+input[type=file]{padding:8px;font-size:14px}
+input[type=file]::file-selector-button{font:600 14px Barlow,sans-serif;border:1px solid var(--teal);background:transparent;color:var(--teal);border-radius:6px;padding:8px 12px;margin-right:10px}
+.row{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.row>div{min-width:0}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-weight:400;margin:0;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--teal)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:12px 16px;font:600 16px Barlow,sans-serif;cursor:pointer;margin-top:12px;width:100%;min-height:48px;touch-action:manipulation}
+:root[data-theme="dark"] .btn:not(.ghost){color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#fff}}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.btn.sm{width:auto;min-height:40px;padding:8px 14px;font-size:14px;margin:0}
+.btn.ghost+.btn,.btn+.btn.ghost{margin-top:8px}
+.alert{background:var(--bg);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:14px;font-size:15px}
+.alert strong{color:var(--red);font:600 16px Barlow,sans-serif;display:block}
+.info{background:var(--tealbg);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.dive{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.dive .btn.sm{align-self:flex-end}
+.dive:first-of-type{border-top:0}
+.dive b{display:block;font-size:17px;line-height:1.3}.dive small{display:block;color:var(--mut);margin-top:2px;line-height:1.4}
+.dive small.on{color:var(--teal);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px;margin:4px 4px 0 0;background:var(--tealbg);color:var(--teal)}
+.tag.r{background:var(--redbg);color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 2px;text-align:center;cursor:pointer;font:600 16px Barlow,sans-serif;color:var(--ink);min-height:58px;white-space:nowrap;touch-action:manipulation}
+.day small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.day.ok{background:var(--okbg);border-color:var(--ok)}
+.day.sym{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.day.fut{opacity:.4;cursor:default}
+.day.sel{outline:3px solid var(--ink);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin:10px 0 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.say{font:600 17px/1.3 "Barlow Condensed",sans-serif;background:var(--say);color:#fff;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.say em{font-style:normal;color:#FFB4BF;display:block;font-size:22px;letter-spacing:.3px;margin-top:2px}
+.letter{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px;font-size:15px}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.empty{color:var(--mut);text-align:center;padding:18px 0}
+.small{font-size:13px;color:var(--mut)}
+.thumb{display:block;width:72px;border-radius:6px;margin-top:6px;cursor:zoom-in}
+.thumb.big{width:100%;max-width:320px;cursor:zoom-out}
+.say{border:1px solid var(--line)}
+.install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:696px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.install p{margin:0 0 10px;font-size:15px}
+.install svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.install-btns{display:flex;gap:8px;justify-content:flex-end}
+.install-btns .btn{margin:0}
+body.has-install main{padding-bottom:170px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Mon suivi de plongée</h1>
+<p>Prévention contre la leptospirose</p>
+<nav role="tablist" id="nav">
+<button role="tab" data-t="dives" aria-selected="true">Plongées</button>
+<button role="tab" data-t="follow" aria-selected="false">Suivi</button>
+<button role="tab" data-t="tips" aria-selected="false">Conseils</button>
+</nav></div></header>
+<main class="wrap">
+<div id="alertbox"></div>
+
+<section id="dives">
+<div class="card">
+<h2>Enregistrer une plongée</h2>
+<form id="f" onsubmit="return false">
+<div class="row">
+<div><label for="d">Date</label><input type="date" id="d"></div>
+<div><label for="m">Durée (min)</label><input type="number" id="m" min="1" max="300" value="30"></div>
+</div>
+<label for="l">Lieu</label><input id="l" placeholder="Ex. étang de …, canal, rivière">
+<label for="w">Type d’eau ou milieu</label>
+<select id="w"><option>Eau douce stagnante</option><option>Eau douce courante</option><option>Eau saumâtre</option><option>Mer</option><option>Eaux usées</option><option>Boues</option><option>Sol souillé</option></select>
+<label>EPI et protections</label>
+<label class="chk"><input type="checkbox" name="epi" value="Combinaison étanche"> Combinaison étanche</label>
+<label class="chk"><input type="checkbox" name="epi" value="Cagoule"> Cagoule</label>
+<label class="chk"><input type="checkbox" name="epi" value="Gants"> Gants</label>
+<label class="chk"><input type="checkbox" name="epi" value="Masque intégral"> Masque intégral</label>
+<label class="chk"><input type="checkbox" id="inc"> Plaie ou incident (EPI déchiré, eau avalée…)</label>
+<div id="incbox" hidden style="border-left:4px solid var(--red);padding:4px 0 8px 12px;margin:6px 0">
+<label>Quand ?</label>
+<label class="chk"><input type="radio" name="mom" value="avant"> Plaie déjà présente avant la plongée</label>
+<label class="chk"><input type="radio" name="mom" value="pendant"> Survenue pendant la plongée</label>
+<label for="iou">Où ?</label><input id="iou" placeholder="Ex. avant-bras gauche, main droite">
+<label for="ihow">Comment ?</label><textarea id="ihow" rows="2" placeholder="Ex. coupure sur une branche, gant déchiré, eau dans le masque"></textarea>
+<label for="ph">Photo (facultatif)</label><input type="file" id="ph" accept="image/*">
+<div id="prev"></div>
+<p class="small" style="margin:6px 0 0">La photo reste uniquement sur cet appareil.</p>
+</div>
+<label for="n">Notes</label><textarea id="n" rows="2" placeholder="Facultatif"></textarea>
+<p id="msg" class="small" role="alert" style="color:var(--red);margin:8px 0 0"></p>
+<button class="btn" id="add">Enregistrer la plongée</button>
+</form>
+</div>
+<div class="card"><h2>Mes plongées</h2><div id="list"></div></div>
+</section>
+
+<section id="follow" hidden>
+<div class="card">
+<h2>Calendrier de surveillance</h2>
+<p class="small" style="margin-top:0">Le suivi dure 1 mois (30 jours) après chaque plongée. Touchez un jour pour noter vos symptômes, ou « Rien à signaler ».</p>
+<label for="sel">Plongée suivie</label><select id="sel"></select>
+<div id="calwrap"></div>
+</div>
+<div class="card" id="dayform" hidden>
+<h2 id="dtitle"></h2>
+<div id="syms"></div>
+<button class="btn" id="saveSym">Enregistrer ce jour</button>
+<button class="btn ghost" id="noSym">Rien à signaler</button>
+</div>
+</section>
+
+<section id="tips" hidden>
+<div class="card">
+<div class="say">Chez le médecin, je dis :<em>« JE SUIS PLONGEUR »</em></div>
+<p style="margin-top:0">Une leptospirose ressemble à une grippe. Si votre médecin ne sait pas que vous plongez en eau douce, il peut passer à côté.</p>
+<div class="letter" id="letter"></div>
+<button class="btn" id="copy">Copier ce message</button>
+<span class="small" id="copied"></span>
+</div>
+<div class="card">
+<h2>Avant, pendant, après la plongée</h2>
+<h3>Avant</h3>
+<ul><li>Vérifiez qu’aucune plaie n’est ouverte. Protégez-la avec un pansement étanche, ou ne plongez pas.</li><li>Contrôlez l’état des EPI : joints, gants, cagoule, masque.</li></ul>
+<h3>Pendant</h3>
+<ul><li>Évitez d’avaler de l’eau et de la laisser au contact des yeux, du nez et de la bouche.</li><li>Signalez toute déchirure d’EPI ou plaie au chef d’équipe.</li></ul>
+<h3>Après</h3>
+<ul><li>Ne touchez pas vos yeux avant de vous être lavé.</li><li>Portez des gants à usage unique pour rincer et manipuler le matériel potentiellement souillé.</li><li>Prenez une douche en suivant le protocole (Bétadine scrub).</li><li>Nettoyez le matériel selon le protocole du service.</li><li>Désinfectez immédiatement toute plaie.</li><li>Ne mangez, ne buvez et ne fumez pas avant d’avoir terminé.</li><li>Notez la plongée dans l’appli.</li></ul>
+<h3>Vaccination</h3>
+<ul><li>Rappel du vaccin Spirolept tous les 2 ans. Vérifiez la date de votre dernier rappel auprès du SSSM.</li></ul>
+</div>
+<div class="card">
+<h2>Les symptômes à surveiller</h2>
+<ul><li>Fièvre brutale, frissons</li><li>Maux de tête, douleurs musculaires (surtout les mollets)</li><li>Fatigue intense, nausées, yeux rouges, éruption</li></ul>
+<p>Ils apparaissent le plus souvent entre 1 et 3 semaines après l’exposition, parfois un peu plus tard.</p>
+<div class="alert" style="margin-bottom:0"><strong>Urgences si…</strong>Jaunisse, urines foncées ou très rares, difficulté à respirer, saignements.</div>
+</div>
+<div class="info">Prototype de démonstration. Il ne remplace ni un avis médical ni les consignes du SSSM. Vos données restent uniquement sur cet appareil.</div>
+</section>
+</main>
+
+<div id="install" class="install" hidden role="dialog" aria-label="Installer l’appli">
+<p id="installTxt"></p>
+<div class="install-btns"><button class="btn ghost sm" id="installNo">Plus tard</button><button class="btn sm" id="installGo">Installer</button></div>
+</div>
+
+<script>
+const KEY='lepto-v1';
+const WIN=30; // fenêtre de surveillance : 1 mois
+let S={dives:[],sym:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+const $=s=>document.querySelector(s);
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const P=s=>new Date(s+'T12:00:00');
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((P(a)-P(b))/864e5);
+const fmt=s=>P(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const short=s=>P(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const TODAY=iso(new Date());
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SYM=['Fièvre ou frissons','Maux de tête','Douleurs musculaires (mollets)','Fatigue intense','Yeux rouges','Éruption cutanée','Nausées ou vomissements','Jaunisse ou urines foncées','Urines très rares','Difficulté à respirer','Saignements'];
+let selDive=null,selDay=null,pendingDel=null;
+function msg(t){$('#msg').textContent=t}
+
+$('#d').value=TODAY;
+let photo=null;
+$('#inc').onchange=()=>{$('#incbox').hidden=!$('#inc').checked};
+$('#ph').onchange=e=>{
+ const f=e.target.files[0];
+ if(!f){photo=null;$('#prev').innerHTML='';return}
+ const r=new FileReader();
+ r.onload=()=>{const im=new Image();
+  im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',0.6);$('#prev').innerHTML='<img src="'+photo+'" alt="Aperçu de la photo" style="max-width:140px;border-radius:6px;margin-top:6px">'};
+  im.onerror=()=>{photo=null;msg('Photo illisible. Essayez une autre image.')};
+  im.src=r.result};
+ r.readAsDataURL(f);
+};
+
+function tab(t){
+ document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ ['dives','follow','tips'].forEach(id=>$('#'+id).hidden=id!==t);
+ if(t==='follow')renderFollow();
+ if(t==='tips')renderLetter();
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+
+function sorted(){return [...S.dives].sort((a,b)=>b.date.localeCompare(a.date))}
+
+function alerts(){
+ const out=[];
+ for(const [date,list] of Object.entries(S.sym)){
+  if(!list.length)continue;
+  const dv=S.dives.filter(v=>{const n=diff(date,v.date);return n>0&&n<=WIN});
+  if(dv.length)out.push({date,list,dv});
+ }
+ return out;
+}
+function renderAlert(){
+ const a=alerts();
+ if(!a.length){$('#alertbox').innerHTML='';return}
+ const last=a.sort((x,y)=>y.date.localeCompare(x.date))[0];
+ $('#alertbox').innerHTML=`<div class="info"><b>Conseil : consulter un médecin.</b> Vous avez noté des symptômes le ${fmt(last.date)}, après une plongée du ${fmt([...last.dv].sort((x,y)=>y.date.localeCompare(x.date))[0].date)}. Pensez à lui dire « JE SUIS PLONGEUR ». <a href="#" id="toTips" style="color:var(--teal);font-weight:600">Voir le message à montrer</a></div>`;
+ $('#toTips').onclick=e=>{e.preventDefault();tab('tips')};
+}
+
+function renderList(){
+ const l=sorted();
+ if(!l.length){$('#list').innerHTML='<div class="empty">Aucune plongée enregistrée. Ajoutez la première ci-dessus.</div>';return}
+ $('#list').innerHTML=l.map(v=>{
+  const left=WIN-diff(TODAY,v.date);
+  const st=left>0?`Surveillance : encore ${left} jour${left>1?'s':''}`:'Surveillance terminée';
+  return `<div class="dive"><div><b>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</b><small>${esc(v.eau)} · ${v.min} min</small><small class="${left>0?'on':''}">${st}</small><div>${v.epi.map(e=>`<span class="tag">${esc(e)}</span>`).join('')}${v.inc?`<span class="tag r">${v.incd?(v.incd.moment==='avant'?'Plaie déjà présente avant la plongée':'Plaie ou incident pendant la plongée'):'Incident'}</span>`:''}</div>${v.incd&&(v.incd.ou||v.incd.how)?`<small>${v.incd.ou?'Où : '+esc(v.incd.ou):''}${v.incd.ou&&v.incd.how?' · ':''}${v.incd.how?'Comment : '+esc(v.incd.how):''}</small>`:''}${v.incd&&v.incd.photo?`<img class="thumb" src="${v.incd.photo}" alt="Photo de la plaie, touchez pour agrandir">`:''}${v.note?`<small>${esc(v.note)}</small>`:''}</div><button class="btn ${pendingDel===v.id?'':'ghost '}sm" data-del="${v.id}" aria-label="Supprimer la plongée du ${fmt(v.date)}">${pendingDel===v.id?'Confirmer ?':'Supprimer'}</button></div>`;
+ }).join('');
+}
+$('#list').addEventListener('click',e=>{
+ if(e.target.classList.contains('thumb')){e.target.classList.toggle('big');return}
+ const id=e.target.dataset.del;if(!id)return;
+ if(pendingDel!==id){pendingDel=id;renderList();setTimeout(()=>{if(pendingDel===id){pendingDel=null;renderList()}},4000);return}
+ pendingDel=null;
+ S.dives=S.dives.filter(v=>v.id!==id);save();renderAll();renderFollow();
+});
+
+$('#add').onclick=()=>{
+ const date=$('#d').value;
+ if(!date){msg('Indiquez la date de la plongée.');return}
+ if(date>TODAY){msg('La date ne peut pas être dans le futur.');return}
+ const inc=$('#inc').checked;
+ if(inc&&!document.querySelector('input[name=mom]:checked')){msg('Précisez si la plaie était déjà présente avant la plongée ou survenue pendant.');return}
+ S.dives.push({id:String(Date.now()),date,min:+$('#m').value||0,lieu:$('#l').value.trim(),eau:$('#w').value,
+  epi:[...document.querySelectorAll('input[name=epi]:checked')].map(c=>c.value),inc:inc,incd:inc?{moment:document.querySelector('input[name=mom]:checked').value,ou:$('#iou').value.trim(),how:$('#ihow').value.trim(),photo:photo}:null,note:$('#n').value.trim()});
+ if(!save()){S.dives.pop();msg('Enregistrement impossible : stockage plein. Retirez la photo et réessayez.');return}
+ msg('');$('#l').value='';$('#n').value='';$('#inc').checked=false;$('#incbox').hidden=true;$('#iou').value='';$('#ihow').value='';$('#ph').value='';$('#prev').innerHTML='';photo=null;document.querySelectorAll('input[name=mom]').forEach(c=>c.checked=false);
+ document.querySelectorAll('input[name=epi]').forEach(c=>c.checked=false);
+ selDive=sorted()[0].id;
+ renderAll();
+};
+
+function renderFollow(){
+ const l=sorted();
+ if(!l.length){$('#sel').innerHTML='';$('#calwrap').innerHTML='<div class="empty">Enregistrez une plongée pour démarrer le suivi.</div>';$('#dayform').hidden=true;return}
+ if(!selDive||!l.find(v=>v.id===selDive))selDive=l[0].id;
+ $('#sel').innerHTML=l.map(v=>`<option value="${v.id}" ${v.id===selDive?'selected':''}>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</option>`).join('');
+ const v=l.find(x=>x.id===selDive);
+ let h='<div class="cal" style="margin-top:12px">';
+ for(let i=1;i<=WIN;i++){
+  const ds=add(v.date,i),fut=ds>TODAY,s=S.sym[ds];
+  const cls='day'+(fut?' fut':'')+(s?(s.length?' sym':' ok'):'')+(ds===selDay?' sel':'');
+  h+=`<button class="${cls}" data-day="${ds}" ${fut?'disabled':''} aria-label="Jour ${i}, ${short(ds)}${s?(s.length?', symptômes notés':', rien à signaler'):''}">J+${i}<small>${short(ds)}</small></button>`;
+ }
+ h+='</div><div class="leg"><span><i style="background:var(--okbg)"></i>Rien à signaler</span><span><i style="background:var(--redbg)"></i>Symptômes</span><span><i></i>À remplir</span></div>';
+ $('#calwrap').innerHTML=h;
+ $('#dayform').hidden=!selDay;
+}
+$('#sel').onchange=e=>{selDive=e.target.value;selDay=null;renderFollow()};
+$('#calwrap').addEventListener('click',e=>{
+ const b=e.target.closest('[data-day]');if(!b||b.disabled)return;
+ selDay=b.dataset.day;
+ const cur=S.sym[selDay]||[];
+ $('#dtitle').textContent=fmt(selDay);
+ $('#syms').innerHTML=SYM.map((s,i)=>`<label class="chk"><input type="checkbox" value="${s}" ${cur.includes(s)?'checked':''}> ${s}</label>`).join('');
+ renderFollow();
+ $('#dayform').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#saveSym').onclick=()=>{
+ const l=[...document.querySelectorAll('#syms input:checked')].map(c=>c.value);
+ S.sym[selDay]=l;save();renderAll();$('#follow').hidden?0:renderFollow();
+};
+$('#noSym').onclick=()=>{S.sym[selDay]=[];save();selDay=null;renderAll();renderFollow()};
+
+function renderLetter(){
+ const l=sorted();
+ const last=l[0];
+ let t='Bonjour, je suis sapeur-pompier plongeur.';
+ if(last){
+  t+=`\nMa dernière plongée date du ${fmt(last.date)} (${last.eau.toLowerCase()}${last.lieu?', '+last.lieu:''}, ${last.min} min).`;
+  if(last.inc){const q=last.incd;t+=q?(q.moment==='avant'?'\nJ’avais une plaie avant la plongée':'\nJ’ai eu une plaie ou un incident pendant la plongée')+(q.ou?' ('+q.ou+')':'')+'.':'\nIl y a eu une plaie, une déchirure d’EPI ou de l’eau avalée.'}
+ }
+ const a=alerts();
+ if(a.length){
+  const all=[...new Set(a.flatMap(x=>x.list))];
+  if(all.length)t+=`\nSymptômes depuis : ${all.map(s=>s.toLowerCase()).join(', ')}.`;
+ }
+ t+='\nJe suspecte une leptospirose. Pouvez-vous envisager ce diagnostic\u00a0?';
+ $('#letter').textContent=t;
+}
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('#letter').textContent);$('#copied').textContent=' Copié.'}
+ catch(e){const r=document.createRange();r.selectNodeContents($('#letter'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copied').textContent=' Texte sélectionné : copiez-le à la main.'}
+};
+
+function renderAll(){renderAlert();renderList();renderLetter()}
+renderAll();
+/* Installation sur l'écran d'accueil + mode hors ligne */
+{
+ const LATER='lepto-install-later';
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let later=0;try{later=+localStorage.getItem(LATER)||0}catch(e){}
+ const snoozed=Date.now()-later<3*864e5;
+ const box=$('#install');let deferred=null;
+ const SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+ function show(html,canInstall){$('#installTxt').innerHTML=html;$('#installGo').hidden=!canInstall;$('#installNo').textContent=canInstall?'Plus tard':'OK';box.hidden=false;document.body.classList.add('has-install')}
+ function hide(){box.hidden=true;document.body.classList.remove('has-install')}
+ if(!standalone&&!snoozed){
+  if(ios)show(`<b>Ajoutez l’appli à votre écran d’accueil.</b><br>Touchez ${SHARE} <b>Partager</b> (parfois dans le menu « … »), puis <b>Sur l’écran d’accueil</b>. Notez ensuite vos plongées depuis l’icône.`,false);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show('<b>Installer « Mon suivi de plongée » sur votre écran d’accueil ?</b><br>L’appli s’ouvrira en plein écran, même sans réseau.',true)});
+ }
+ $('#installGo').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;hide()};
+ $('#installNo').onclick=()=>{try{localStorage.setItem(LATER,String(Date.now()))}catch(e){}hide()};
+ addEventListener('appinstalled',hide);
+ if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
