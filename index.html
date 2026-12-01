@@ -83,6 +83,17 @@ ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
 .say{border:1px solid var(--line)}
 .isp{border-left:4px solid var(--red);font:600 17px/1.35 Barlow,sans-serif;padding:14px 16px}
 .isp span{color:var(--red)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px auto;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.proto>summary{font:700 22px/1.2 "Barlow Condensed",Barlow,sans-serif;margin:-6px 0}
+.proto h3{margin-top:12px}
+.lvl{border-left:4px solid var(--c);background:var(--cbg);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px}
+.lvl.l1{--c:var(--ok);--cbg:var(--okbg)}.lvl.l2{--c:var(--red);--cbg:var(--redbg)}
+.lvl h4{margin:0 0 4px;color:var(--c);font:700 18px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.3px}
+.lvl p{margin:0}
+.lvl ol{padding-left:22px;margin:6px 0 0}
 .install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:696px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .install p{margin:0 0 10px;font-size:15px}
 .install svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -156,6 +167,36 @@ body.has-install main{padding-bottom:170px}
 
 <section id="tips" hidden>
 <div class="card isp"><span>Attention&nbsp;:</span> contacter l’ISP de garde</div>
+<details class="card proto">
+<summary>Protocoles</summary>
+<h3>Protocole hygiène post-immersion (sapeurs-pompiers spécialistes SAL et SAV)</h3>
+<div class="lvl l1">
+<h4>NIVEAU 1 · RISQUE FAIBLE</h4>
+<p><b>Quand&nbsp;:</b> absence de plaie, combinaison intacte, eau courante.</p>
+<ol>
+<li>Rincer la combinaison avant de la retirer.</li>
+<li>Se déshabiller en zone sale, sans toucher son visage.</li>
+<li><b>Douche savonnée</b>, 3 min minimum, avec un savon pH neutre ou doux, à l’eau potable. Se rendre au centre de secours le plus proche (en cas d’absence de douche portative).</li>
+<li>Rincer les yeux, le nez et la bouche, puis contrôler la peau.</li>
+<li>Désinfecter la combinaison et le matériel avec <b>AbyssNaut</b>, avec des <b>gants à usage unique</b>.</li>
+<li><b>Enregistrer l’immersion dans l’appli.</b></li>
+</ol>
+</div>
+<div class="lvl l2">
+<h4>NIVEAU 2 · RISQUE ++</h4>
+<p><b>Quand&nbsp;:</b> plaie, eau stagnante ou trouble, eau inhalée ou avalée, EPI abîmé.</p>
+<ol>
+<li>Rincer la tenue sur place.</li>
+<li>Se déshabiller en zone sale, sans toucher le visage.</li>
+<li>Premier rinçage à l’eau potable, 1 à 2 min. Se rendre au centre de secours le plus proche (en cas d’absence de douche portative).</li>
+<li><b>Plaie présente avant l’immersion</b>&nbsp;: vérifier l’état du pansement. Retirer le pansement pendant la douche et désinfecter la plaie après la douche.</li>
+<li><b>Douche savonnée</b>, 5 min (Bétadine scrub).</li>
+<li>Rincer les yeux, le nez, la bouche, puis contrôler la peau.</li>
+<li>Désinfecter la combinaison et le matériel avec <b>AbyssNaut</b>, avec des <b>gants à usage unique</b>.</li>
+<li><b>Enregistrer l’immersion dans l’appli.</b></li>
+</ol>
+</div>
+</details>
 <div class="card">
 <div class="say" style="margin:0">Chez le médecin, je dis :<em>« JE SUIS PLONGEUR »</em></div>
 </div>
