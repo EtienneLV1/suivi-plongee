@@ -8,11 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Suivi plongée">
+<meta name="apple-mobile-web-app-title" content="Suivi immersion">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Mon suivi de plongée</title>
+<title>Suivi immersion</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F2F2;--card:#fff;--ink:#221C1D;--mut:#6E6466;--line:#E2DADB;--teal:#C8102E;--tealbg:#ECE6E7;--red:#C8102E;--redbg:#FBE3E7;--ok:#2E7D4F;--okbg:#DDF0E4;--head:#C8102E;--say:#2B2324;
@@ -92,10 +92,10 @@ body.has-install main{padding-bottom:170px}
 </head>
 <body>
 <header><div class="in">
-<h1>Mon suivi de plongée</h1>
+<h1>Suivi immersion</h1>
 <p>Prévention contre la leptospirose</p>
 <nav role="tablist" id="nav">
-<button role="tab" data-t="dives" aria-selected="true">Plongées</button>
+<button role="tab" data-t="dives" aria-selected="true">Immersions</button>
 <button role="tab" data-t="follow" aria-selected="false">Suivi</button>
 <button role="tab" data-t="tips" aria-selected="false">Conseils</button>
 </nav></div></header>
@@ -121,8 +121,8 @@ body.has-install main{padding-bottom:170px}
 <label class="chk"><input type="checkbox" id="inc"> Plaie ou incident (EPI déchiré, eau avalée…)</label>
 <div id="incbox" hidden style="border-left:4px solid var(--red);padding:4px 0 8px 12px;margin:6px 0">
 <label>Quand ?</label>
-<label class="chk"><input type="radio" name="mom" value="avant"> Plaie déjà présente avant la plongée</label>
-<label class="chk"><input type="radio" name="mom" value="pendant"> Survenue pendant la plongée</label>
+<label class="chk"><input type="radio" name="mom" value="avant"> Plaie déjà présente avant l’immersion</label>
+<label class="chk"><input type="radio" name="mom" value="pendant"> Survenue pendant l’immersion</label>
 <label for="iou">Où ?</label><input id="iou" placeholder="Ex. avant-bras gauche, main droite">
 <label for="ihow">Comment ?</label><textarea id="ihow" rows="2" placeholder="Ex. coupure sur une branche, gant déchiré, eau dans le masque"></textarea>
 <label for="ph">Photo (facultatif)</label><input type="file" id="ph" accept="image/*">
@@ -134,14 +134,14 @@ body.has-install main{padding-bottom:170px}
 <button class="btn" id="add">Enregistrer l’immersion</button>
 </form>
 </div>
-<div class="card"><h2>Mes plongées</h2><div id="list"></div></div>
+<div class="card"><h2>Mes immersions</h2><div id="list"></div></div>
 </section>
 
 <section id="follow" hidden>
 <div class="card">
 <h2>Calendrier de surveillance</h2>
-<p class="small" style="margin-top:0">Le suivi dure 1 mois (30 jours) après chaque plongée. Touchez un jour pour noter vos symptômes, ou « Rien à signaler ».</p>
-<label for="sel">Plongée suivie</label><select id="sel"></select>
+<p class="small" style="margin-top:0">Le suivi dure 1 mois (30 jours) après chaque immersion. Touchez un jour pour noter vos symptômes, ou « Rien à signaler ».</p>
+<label for="sel">Immersion suivie</label><select id="sel"></select>
 <div id="calwrap"></div>
 </div>
 <div class="card" id="dayform" hidden>
@@ -161,13 +161,13 @@ body.has-install main{padding-bottom:170px}
 <span class="small" id="copied"></span>
 </div>
 <div class="card">
-<h2>Avant, pendant, après la plongée</h2>
+<h2>Avant, pendant, après l’immersion</h2>
 <h3>Avant</h3>
 <ul><li>Vérifiez qu’aucune plaie n’est ouverte. Protégez-la avec un pansement étanche, ou ne plongez pas.</li><li>Contrôlez l’état des EPI : joints, gants, cagoule, masque.</li></ul>
 <h3>Pendant</h3>
 <ul><li>Évitez d’avaler de l’eau et de la laisser au contact des yeux, du nez et de la bouche.</li><li>Signalez toute déchirure d’EPI ou plaie au chef d’équipe.</li></ul>
 <h3>Après</h3>
-<ul><li>Ne touchez pas vos yeux avant de vous être lavé.</li><li>Portez des gants à usage unique pour rincer et manipuler le matériel potentiellement souillé.</li><li>Prenez une douche en suivant le protocole (Bétadine scrub).</li><li>Nettoyez le matériel selon le protocole du service.</li><li>Désinfectez immédiatement toute plaie.</li><li>Ne mangez, ne buvez et ne fumez pas avant d’avoir terminé.</li><li>Notez la plongée dans l’appli.</li></ul>
+<ul><li>Ne touchez pas vos yeux avant de vous être lavé.</li><li>Portez des gants à usage unique pour rincer et manipuler le matériel potentiellement souillé.</li><li>Prenez une douche en suivant le protocole (Bétadine scrub).</li><li>Nettoyez le matériel selon le protocole du service.</li><li>Désinfectez immédiatement toute plaie.</li><li>Ne mangez, ne buvez et ne fumez pas avant d’avoir terminé.</li><li>Notez l’immersion dans l’appli.</li></ul>
 <h3>Vaccination</h3>
 <ul><li>Rappel du vaccin Spirolept tous les 2 ans. Vérifiez la date de votre dernier rappel auprès du SSSM.</li></ul>
 </div>
@@ -242,17 +242,17 @@ function renderAlert(){
  const a=alerts();
  if(!a.length){$('#alertbox').innerHTML='';return}
  const last=a.sort((x,y)=>y.date.localeCompare(x.date))[0];
- $('#alertbox').innerHTML=`<div class="info"><b>Conseil : consulter un médecin.</b> Vous avez noté des symptômes le ${fmt(last.date)}, après une plongée du ${fmt([...last.dv].sort((x,y)=>y.date.localeCompare(x.date))[0].date)}. Pensez à lui dire « JE SUIS PLONGEUR ». <a href="#" id="toTips" style="color:var(--teal);font-weight:600">Voir le message à montrer</a></div>`;
+ $('#alertbox').innerHTML=`<div class="info"><b>Conseil : consulter un médecin.</b> Vous avez noté des symptômes le ${fmt(last.date)}, après une immersion du ${fmt([...last.dv].sort((x,y)=>y.date.localeCompare(x.date))[0].date)}. Pensez à lui dire « JE SUIS PLONGEUR ». <a href="#" id="toTips" style="color:var(--teal);font-weight:600">Voir le message à montrer</a></div>`;
  $('#toTips').onclick=e=>{e.preventDefault();tab('tips')};
 }
 
 function renderList(){
  const l=sorted();
- if(!l.length){$('#list').innerHTML='<div class="empty">Aucune plongée enregistrée. Ajoutez la première ci-dessus.</div>';return}
+ if(!l.length){$('#list').innerHTML='<div class="empty">Aucune immersion enregistrée. Ajoutez la première ci-dessus.</div>';return}
  $('#list').innerHTML=l.map(v=>{
   const left=WIN-diff(TODAY,v.date);
   const st=left>0?`Surveillance : encore ${left} jour${left>1?'s':''}`:'Surveillance terminée';
-  return `<div class="dive"><div><b>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</b><small>${esc(v.eau)} · ${v.min} min</small><small class="${left>0?'on':''}">${st}</small><div>${v.epi.map(e=>`<span class="tag">${esc(e)}</span>`).join('')}${v.inc?`<span class="tag r">${v.incd?(v.incd.moment==='avant'?'Plaie déjà présente avant la plongée':'Plaie ou incident pendant la plongée'):'Incident'}</span>`:''}</div>${v.incd&&(v.incd.ou||v.incd.how)?`<small>${v.incd.ou?'Où : '+esc(v.incd.ou):''}${v.incd.ou&&v.incd.how?' · ':''}${v.incd.how?'Comment : '+esc(v.incd.how):''}</small>`:''}${v.incd&&v.incd.photo?`<img class="thumb" src="${v.incd.photo}" alt="Photo de la plaie, touchez pour agrandir">`:''}${v.note?`<small>${esc(v.note)}</small>`:''}</div><button class="btn ${pendingDel===v.id?'':'ghost '}sm" data-del="${v.id}" aria-label="Supprimer la plongée du ${fmt(v.date)}">${pendingDel===v.id?'Confirmer ?':'Supprimer'}</button></div>`;
+  return `<div class="dive"><div><b>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</b><small>${esc(v.eau)} · ${v.min} min</small><small class="${left>0?'on':''}">${st}</small><div>${v.epi.map(e=>`<span class="tag">${esc(e)}</span>`).join('')}${v.inc?`<span class="tag r">${v.incd?(v.incd.moment==='avant'?'Plaie déjà présente avant l’immersion':'Plaie ou incident pendant l’immersion'):'Incident'}</span>`:''}</div>${v.incd&&(v.incd.ou||v.incd.how)?`<small>${v.incd.ou?'Où : '+esc(v.incd.ou):''}${v.incd.ou&&v.incd.how?' · ':''}${v.incd.how?'Comment : '+esc(v.incd.how):''}</small>`:''}${v.incd&&v.incd.photo?`<img class="thumb" src="${v.incd.photo}" alt="Photo de la plaie, touchez pour agrandir">`:''}${v.note?`<small>${esc(v.note)}</small>`:''}</div><button class="btn ${pendingDel===v.id?'':'ghost '}sm" data-del="${v.id}" aria-label="Supprimer l’immersion du ${fmt(v.date)}">${pendingDel===v.id?'Confirmer ?':'Supprimer'}</button></div>`;
  }).join('');
 }
 $('#list').addEventListener('click',e=>{
@@ -265,10 +265,10 @@ $('#list').addEventListener('click',e=>{
 
 $('#add').onclick=()=>{
  const date=$('#d').value;
- if(!date){msg('Indiquez la date de la plongée.');return}
+ if(!date){msg('Indiquez la date de l’immersion.');return}
  if(date>TODAY){msg('La date ne peut pas être dans le futur.');return}
  const inc=$('#inc').checked;
- if(inc&&!document.querySelector('input[name=mom]:checked')){msg('Précisez si la plaie était déjà présente avant la plongée ou survenue pendant.');return}
+ if(inc&&!document.querySelector('input[name=mom]:checked')){msg('Précisez si la plaie était déjà présente avant l’immersion ou survenue pendant.');return}
  S.dives.push({id:String(Date.now()),date,min:+$('#m').value||0,lieu:$('#l').value.trim(),eau:$('#w').value,
   epi:[...document.querySelectorAll('input[name=epi]:checked')].map(c=>c.value),inc:inc,incd:inc?{moment:document.querySelector('input[name=mom]:checked').value,ou:$('#iou').value.trim(),how:$('#ihow').value.trim(),photo:photo}:null,note:$('#n').value.trim()});
  if(!save()){S.dives.pop();msg('Enregistrement impossible : stockage plein. Retirez la photo et réessayez.');return}
@@ -280,7 +280,7 @@ $('#add').onclick=()=>{
 
 function renderFollow(){
  const l=sorted();
- if(!l.length){$('#sel').innerHTML='';$('#calwrap').innerHTML='<div class="empty">Enregistrez une plongée pour démarrer le suivi.</div>';$('#dayform').hidden=true;return}
+ if(!l.length){$('#sel').innerHTML='';$('#calwrap').innerHTML='<div class="empty">Enregistrez une immersion pour démarrer le suivi.</div>';$('#dayform').hidden=true;return}
  if(!selDive||!l.find(v=>v.id===selDive))selDive=l[0].id;
  $('#sel').innerHTML=l.map(v=>`<option value="${v.id}" ${v.id===selDive?'selected':''}>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</option>`).join('');
  const v=l.find(x=>x.id===selDive);
@@ -315,8 +315,8 @@ function renderLetter(){
  const last=l[0];
  let t='Bonjour, je suis sapeur-pompier plongeur.';
  if(last){
-  t+=`\nMa dernière plongée date du ${fmt(last.date)} (${last.eau.toLowerCase()}${last.lieu?', '+last.lieu:''}, ${last.min} min).`;
-  if(last.inc){const q=last.incd;t+=q?(q.moment==='avant'?'\nJ’avais une plaie avant la plongée':'\nJ’ai eu une plaie ou un incident pendant la plongée')+(q.ou?' ('+q.ou+')':'')+'.':'\nIl y a eu une plaie, une déchirure d’EPI ou de l’eau avalée.'}
+  t+=`\nMa dernière immersion date du ${fmt(last.date)} (${last.eau.toLowerCase()}${last.lieu?', '+last.lieu:''}, ${last.min} min).`;
+  if(last.inc){const q=last.incd;t+=q?(q.moment==='avant'?'\nJ’avais une plaie avant l’immersion':'\nJ’ai eu une plaie ou un incident pendant l’immersion')+(q.ou?' ('+q.ou+')':'')+'.':'\nIl y a eu une plaie, une déchirure d’EPI ou de l’eau avalée.'}
  }
  const a=alerts();
  if(a.length){
@@ -345,8 +345,8 @@ renderAll();
  function show(html,canInstall){$('#installTxt').innerHTML=html;$('#installGo').hidden=!canInstall;$('#installNo').textContent=canInstall?'Plus tard':'OK';box.hidden=false;document.body.classList.add('has-install')}
  function hide(){box.hidden=true;document.body.classList.remove('has-install')}
  if(!standalone&&!snoozed){
-  if(ios)show(`<b>Ajoutez l’appli à votre écran d’accueil.</b><br>Touchez ${SHARE} <b>Partager</b> (parfois dans le menu « … »), puis <b>Sur l’écran d’accueil</b>. Notez ensuite vos plongées depuis l’icône.`,false);
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show('<b>Installer « Mon suivi de plongée » sur votre écran d’accueil ?</b><br>L’appli s’ouvrira en plein écran, même sans réseau.',true)});
+  if(ios)show(`<b>Ajoutez l’appli à votre écran d’accueil.</b><br>Touchez ${SHARE} <b>Partager</b> (parfois dans le menu « … »), puis <b>Sur l’écran d’accueil</b>. Notez ensuite vos immersions depuis l’icône.`,false);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show('<b>Installer « Suivi immersion » sur votre écran d’accueil ?</b><br>L’appli s’ouvrira en plein écran, même sans réseau.',true)});
  }
  $('#installGo').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;hide()};
  $('#installNo').onclick=()=>{try{localStorage.setItem(LATER,String(Date.now()))}catch(e){}hide()};

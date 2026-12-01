@@ -1,6 +1,6 @@
 {
-  "name": "Mon suivi de plongée",
-  "short_name": "Suivi plongée",
+  "name": "Suivi immersion",
+  "short_name": "Suivi immersion",
   "description": "Prévention contre la leptospirose",
   "lang": "fr",
   "start_url": "./",
