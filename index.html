@@ -94,6 +94,12 @@ details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .lvl h4{margin:0 0 4px;color:var(--c);font:700 18px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.3px}
 .lvl p{margin:0}
 .lvl ol{padding-left:22px;margin:6px 0 0}
+.grp{margin:18px 0 2px;font:600 13px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+#list>.grp:first-child{margin-top:0}
+.fold{border-top:1px solid var(--line)}
+.fold>summary{font:600 17px Barlow,sans-serif}
+.fold.f-m{margin-left:12px}
+.fold.f-m>summary{font-weight:500;font-size:16px}
 .install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:696px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .install p{margin:0 0 10px;font-size:15px}
 .install svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -309,12 +315,25 @@ function circTags(v){
 function renderList(){
  const l=sorted();
  if(!l.length){$('#list').innerHTML='<div class="empty">Aucune immersion enregistrée. Ajoutez la première ci-dessus.</div>';return}
- $('#list').innerHTML=l.map(v=>{
+ const on=l.filter(isOn),done=l.filter(v=>!isOn(v));
+ let h=`<h3 class="grp">En cours de surveillance (${on.length})</h3>`+(on.length?on.map(item).join(''):'<div class="empty">Aucune immersion en cours de surveillance.</div>');
+ if(done.length)h+=`<h3 class="grp">Surveillance terminée (${done.length})</h3>`+years(done).map(y=>{const n=done.filter(v=>v.date.startsWith(y)).length;return fold('y'+y,`${y} · ${n} immersion${n>1?'s':''}`,y===TODAY.slice(0,4),()=>yearBody(y,done))}).join('');
+ $('#list').innerHTML=h;
+}
+function item(v){
   const left=WIN-diff(TODAY,v.date);
   const st=left>0?`Surveillance : encore ${left} jour${left>1?'s':''}`:'Surveillance terminée';
   return `<div class="dive"><div><b>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</b><small>${esc(v.eau)} · ${v.min} min</small><small class="${left>0?'on':''}">${st}</small><div>${(v.epi||[]).map(e=>`<span class="tag">${esc(e)}</span>`).join('')}${circTags(v).map(c=>`<span class="tag r">${esc(c)}</span>`).join('')}</div>${v.incd&&(v.incd.ou||v.incd.how)?`<small>${v.incd.ou?'Où : '+esc(v.incd.ou):''}${v.incd.ou&&v.incd.how?' · ':''}${v.incd.how?'Comment : '+esc(v.incd.how):''}</small>`:''}${v.incd&&v.incd.photo?`<img class="thumb" src="${v.incd.photo}" alt="Photo de la plaie, touchez pour agrandir">`:''}${v.note?`<small>${esc(v.note)}</small>`:''}</div><button class="btn ${pendingDel===v.id?'':'ghost '}sm" data-del="${v.id}" aria-label="Supprimer l’immersion du ${fmt(v.date)}">${pendingDel===v.id?'Confirmer ?':'Supprimer'}</button></div>`;
- }).join('');
 }
+// Beaucoup d'immersions : regroupement repliable par année puis par mois.
+// Le contenu d'un groupe n'est construit qu'à son ouverture ; l'état ouvert/fermé est gardé entre deux affichages.
+const openG={},lazy={};
+const isOn=v=>WIN-diff(TODAY,v.date)>0;
+const years=l=>[...new Set(l.map(v=>v.date.slice(0,4)))];
+const monthName=m=>{const s=P(m+'-01').toLocaleDateString('fr-FR',{month:'long'});return s[0].toUpperCase()+s.slice(1)};
+function fold(k,title,def,body){const op=k in openG?openG[k]:def;lazy[k]=body;return `<details class="fold f-${k[0]}" data-k="${k}"${op?' open':''}><summary>${title}</summary><div class="gb">${op?body():''}</div></details>`}
+function yearBody(y,done){const vs=done.filter(v=>v.date.startsWith(y));return [...new Set(vs.map(v=>v.date.slice(0,7)))].map((m,i)=>{const mv=vs.filter(v=>v.date.startsWith(m));return fold('m'+m,`${monthName(m)} · ${mv.length}`,i===0,()=>mv.map(item).join(''))}).join('')}
+$('#list').addEventListener('toggle',e=>{const d=e.target,k=d.dataset&&d.dataset.k;if(!k)return;openG[k]=d.open;const b=d.querySelector(':scope>.gb');if(d.open&&b&&!b.innerHTML&&lazy[k])b.innerHTML=lazy[k]()},true);
 $('#list').addEventListener('click',e=>{
  if(e.target.classList.contains('thumb')){e.target.classList.toggle('big');return}
  const id=e.target.dataset.del;if(!id)return;
@@ -343,7 +362,9 @@ function renderFollow(){
  const l=sorted();
  if(!l.length){$('#sel').innerHTML='';$('#calwrap').innerHTML='<div class="empty">Enregistrez une immersion pour démarrer le suivi.</div>';$('#dayform').hidden=true;return}
  if(!selDive||!l.find(v=>v.id===selDive))selDive=l[0].id;
- $('#sel').innerHTML=l.map(v=>`<option value="${v.id}" ${v.id===selDive?'selected':''}>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</option>`).join('');
+ const opt=v=>`<option value="${v.id}" ${v.id===selDive?'selected':''}>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</option>`;
+ const on=l.filter(isOn),done=l.filter(v=>!isOn(v));
+ $('#sel').innerHTML=(on.length?`<optgroup label="En cours de surveillance">${on.map(opt).join('')}</optgroup>`:'')+years(done).map(y=>`<optgroup label="${y}">${done.filter(v=>v.date.startsWith(y)).map(opt).join('')}</optgroup>`).join('');
  const v=l.find(x=>x.id===selDive);
  let h='<div class="cal" style="margin-top:12px">';
  for(let i=1;i<=WIN;i++){
