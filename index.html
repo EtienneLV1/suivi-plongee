@@ -140,7 +140,7 @@ body.has-install main{padding-bottom:170px}
 <section id="follow" hidden>
 <div class="card">
 <h2>Calendrier de surveillance</h2>
-<p class="small" style="margin-top:0">Le suivi dure 1 mois (30 jours) après chaque immersion. Touchez un jour pour noter vos symptômes, ou « Rien à signaler ».</p>
+<p class="small" style="margin-top:0">Le suivi dure <span class="winTxt"></span> après chaque immersion. Touchez un jour pour noter vos symptômes, ou « Rien à signaler ».</p>
 <label for="sel">Immersion suivie</label><select id="sel"></select>
 <div id="calwrap"></div>
 </div>
@@ -188,7 +188,9 @@ body.has-install main{padding-bottom:170px}
 
 <script>
 const KEY='lepto-v1';
-const WIN=30; // fenêtre de surveillance : 1 mois
+const WIN=42; // fenêtre de surveillance : 6 semaines
+const WINTXT=WIN%7?`${WIN} jours`:`${WIN/7} semaines (${WIN} jours)`;
+document.querySelectorAll('.winTxt').forEach(e=>e.textContent=WINTXT);
 let S={dives:[],sym:{}};
 try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
