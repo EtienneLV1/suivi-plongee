@@ -157,11 +157,7 @@ body.has-install main{padding-bottom:170px}
 <section id="tips" hidden>
 <div class="card isp"><span>Attention&nbsp;:</span> contacter l’ISP de garde</div>
 <div class="card">
-<div class="say">Chez le médecin, je dis :<em>« JE SUIS PLONGEUR »</em></div>
-<p style="margin-top:0">Une leptospirose ressemble à une grippe. Si votre médecin ne sait pas que vous plongez en eau douce, il peut passer à côté.</p>
-<div class="letter" id="letter"></div>
-<button class="btn" id="copy">Copier ce message</button>
-<span class="small" id="copied"></span>
+<div class="say" style="margin:0">Chez le médecin, je dis :<em>« JE SUIS PLONGEUR »</em></div>
 </div>
 <div class="card">
 <h2>Avant, pendant, après l’immersion</h2>
@@ -179,6 +175,13 @@ body.has-install main{padding-bottom:170px}
 <ul><li>Fièvre brutale, frissons</li><li>Maux de tête, douleurs musculaires (surtout les mollets)</li><li>Fatigue intense, nausées, yeux rouges, éruption</li></ul>
 <p>Ils apparaissent le plus souvent entre 1 et 3 semaines après l’exposition, parfois un peu plus tard.</p>
 <div class="alert" style="margin-bottom:0"><strong>Urgences si…</strong>Jaunisse, urines foncées ou très rares, difficulté à respirer, saignements.</div>
+</div>
+<div class="card" id="lettercard">
+<h2>Message pour le médecin</h2>
+<p style="margin-top:0">Une leptospirose ressemble à une grippe. Si votre médecin ne sait pas que vous plongez en eau douce, il peut passer à côté.</p>
+<div class="letter" id="letter"></div>
+<button class="btn" id="copy">Copier le message</button>
+<span class="small" id="copied"></span>
 </div>
 <div class="info">Prototype de démonstration. Il ne remplace ni un avis médical ni les consignes du SSSM. Vos données restent uniquement sur cet appareil.</div>
 </section>
@@ -248,7 +251,7 @@ function renderAlert(){
  if(!a.length){$('#alertbox').innerHTML='';return}
  const last=a.sort((x,y)=>y.date.localeCompare(x.date))[0];
  $('#alertbox').innerHTML=`<div class="info"><b>Conseil : consulter un médecin.</b> Vous avez noté des symptômes le ${fmt(last.date)}, après une immersion du ${fmt([...last.dv].sort((x,y)=>y.date.localeCompare(x.date))[0].date)}. Pensez à lui dire « JE SUIS PLONGEUR ». <a href="#" id="toTips" style="color:var(--teal);font-weight:600">Voir le message à montrer</a></div>`;
- $('#toTips').onclick=e=>{e.preventDefault();tab('tips')};
+ $('#toTips').onclick=e=>{e.preventDefault();tab('tips');$('#lettercard').scrollIntoView({behavior:'smooth',block:'start'})};
 }
 
 function renderList(){
