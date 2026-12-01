@@ -100,6 +100,10 @@ details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .fold>summary{font:600 17px Barlow,sans-serif}
 .fold.f-m{margin-left:12px}
 .fold.f-m>summary{font-weight:500;font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{min-height:44px;padding:6px 2px;border:1px solid var(--teal);border-radius:6px;background:transparent;color:var(--teal);font:600 15px Barlow,sans-serif;cursor:pointer;touch-action:manipulation}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+#expDone:empty,#expMsg:empty{display:none}
 .install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:696px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .install p{margin:0 0 10px;font-size:15px}
 .install svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -158,6 +162,22 @@ body.has-install main{padding-bottom:170px}
 </form>
 </div>
 <div class="card"><h2>Mes immersions</h2><div id="list"></div></div>
+<div class="card" id="expcard">
+<h2>Exporter mes données</h2>
+<button class="btn" id="expOpen" style="margin-top:0">Télécharger mes données (Excel)</button>
+<div id="exp" hidden>
+<p class="small" style="margin:0">Votre nom et votre prénom figurent sur le fichier. Ils restent uniquement sur cet appareil.</p>
+<label for="nom">Nom</label><input id="nom" autocomplete="family-name" autocapitalize="characters">
+<label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" autocapitalize="words">
+<label id="perL">Période</label>
+<div class="seg" id="seg" role="group" aria-labelledby="perL"><button type="button" data-p="1m">1 mois</button><button type="button" data-p="6m">6 mois</button><button type="button" data-p="1a">1 an</button><button type="button" data-p="all">Tout</button></div>
+<p class="small" id="expCount" aria-live="polite" style="margin:8px 0 0"></p>
+<p id="expMsg" class="small" role="alert" style="color:var(--red);margin:8px 0 0"></p>
+<button class="btn" id="expGo">Télécharger</button>
+<button class="btn ghost" id="expNo">Annuler</button>
+</div>
+<p class="small" id="expDone" role="status" style="margin:8px 0 0"></p>
+</div>
 </section>
 
 <section id="follow" hidden>
@@ -413,6 +433,121 @@ $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('#letter').textContent);$('#copied').textContent=' Copié.'}
  catch(e){const r=document.createRange();r.selectNodeContents($('#letter'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copied').textContent=' Texte sélectionné : copiez-le à la main.'}
 };
+
+/* Export Excel (.xlsx), généré sans librairie. Le nom et le prénom restent uniquement sur cet appareil (clé séparée). */
+const PROFIL='lepto-profil';
+const PER={'1m':{n:1,t:'1 mois',f:'1-mois'},'6m':{n:6,t:'6 mois',f:'6-mois'},'1a':{n:12,t:'1 an',f:'1-an'},'all':{n:0,t:'Tout',f:'tout'}};
+let per='all';
+// Début de la période (glissante depuis aujourd'hui) ; '' = tout
+function since(p){const n=PER[p].n;if(!n)return '';const d=P(TODAY),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()-n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)}
+function expCount(){
+ const n=S.dives.filter(v=>v.date>=since(per)).length;
+ $('#expCount').textContent=n?`${n} immersion${n>1?'s':''} sur cette période.`:'Aucune immersion sur cette période.';
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));
+}
+$('#expOpen').onclick=()=>{
+ let p={};try{p=JSON.parse(localStorage.getItem(PROFIL))||{}}catch(e){}
+ $('#nom').value=p.nom||'';$('#prenom').value=p.prenom||'';$('#expMsg').textContent='';$('#expDone').textContent='';
+ expCount();$('#exp').hidden=false;$('#expOpen').hidden=true;
+ if(!p.nom)$('#nom').focus();
+};
+$('#expNo').onclick=()=>{$('#exp').hidden=true;$('#expOpen').hidden=false};
+$('#seg').onclick=e=>{const b=e.target.closest('[data-p]');if(b){per=b.dataset.p;expCount()}};
+$('#expGo').onclick=async()=>{
+ const nom=$('#nom').value.trim(),prenom=$('#prenom').value.trim();
+ if(!nom||!prenom){$('#expMsg').textContent='Indiquez votre nom et votre prénom.';(nom?$('#prenom'):$('#nom')).focus();return}
+ try{localStorage.setItem(PROFIL,JSON.stringify({nom,prenom}))}catch(e){}
+ $('#expMsg').textContent='';
+ const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+ const file=`suivi-immersion_${slug(nom).toUpperCase()||'NOM'}_${slug(prenom)||'Prenom'}_${PER[per].f}_${TODAY}.xlsx`;
+ let r;
+ try{r=await deliver(xlsx(nom,prenom,per),file)}catch(e){$('#expMsg').textContent='Le fichier n’a pas pu être créé. Réessayez.';return}
+ if(r==='cancel')return;
+ $('#exp').hidden=true;$('#expOpen').hidden=false;
+ $('#expDone').textContent=`Fichier créé : ${file}`;
+};
+// iPhone : menu Partager (« Enregistrer dans Fichiers »…), seul moyen fiable dans l'appli installée. Ailleurs : téléchargement direct.
+async function deliver(blob,name){
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ios&&navigator.canShare){
+  const f=new File([blob],name,{type:blob.type});
+  if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return 'ok'}catch(e){if(e.name==='AbortError')return 'cancel'}}
+ }
+ const u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),60000);return 'ok';
+}
+function xlsx(nom,prenom,p){
+ const s=since(p);
+ const dv=S.dives.filter(v=>v.date>=s).sort((a,b)=>a.date.localeCompare(b.date));
+ const days=Object.keys(S.sym).sort();
+ const dmy=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
+ const near=(d,v)=>{const n=diff(d,v.date);return n>0&&n<=WIN};
+ const head=[[{v:'Suivi immersion – export des données',st:4}],[{v:'Nom',st:1},{v:nom,st:0}],[{v:'Prénom',st:1},{v:prenom,st:0}],
+  [{v:'Période',st:1},{v:p==='all'?'Tout':`${PER[p].t} (du ${fmt(s)} au ${fmt(TODAY)})`,st:0}],[{v:'Exporté le',st:1},{v:fmt(TODAY),st:0}],[]];
+ const imm=[...head,['Date','Durée (min)','Lieu','Type d’eau ou milieu','EPI','Circonstances particulières','Plaie','Où ?','Comment ?','Photo','Notes','Fin de surveillance','Symptômes notés'].map(v=>({v,st:5}))];
+ for(const v of dv){
+  const q=v.incd,nw=isNewCirc(v);
+  imm.push([{d:v.date},+v.min||0,v.lieu,v.eau,(v.epi||[]).join(', '),
+   nw?v.circ.join(', '):(v.inc?'Plaie ou incident (ancienne saisie)':''),
+   q?(q.moment==='avant'?'Avant':'Pendant'):(v.inc&&!nw?'Non précisé':'Non'),
+   q?q.ou:'',q?q.how:'',q&&q.photo?'Oui':'Non',v.note,{d:add(v.date,WIN)},
+   days.filter(d=>S.sym[d].length&&near(d,v)).map(d=>dmy(d)+' : '+S.sym[d].join(', ').toLowerCase()).join(' ; ')]);
+ }
+ const sy=[...head,['Date','Symptômes','Immersion(s) concernée(s)'].map(v=>({v,st:5}))];
+ for(const d of days){
+  const lk=S.dives.filter(v=>near(d,v)).sort((a,b)=>a.date.localeCompare(b.date));
+  if(s&&d<s&&!lk.some(v=>v.date>=s))continue;
+  sy.push([{d},S.sym[d].length?S.sym[d].join(', '):'Rien à signaler',lk.map(v=>`J+${diff(d,v.date)} après l’immersion du ${dmy(v.date)}${v.lieu?' ('+v.lieu.replace(/\s+/g,' ')+')':''}`).join(' ; ')]);
+ }
+ return xlsxFile([['Immersions',imm,[12,10,24,20,22,28,11,18,28,8,30,14,50]],['Symptômes',sy,[12,40,60]]]);
+}
+// Fabrique un classeur .xlsx (ZIP non compressé de fichiers XML). sheets : [[nom, lignes, largeurs]]
+function xlsxFile(sheets){
+ const xe=t=>String(t).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const sst=[],idx=new Map();
+ const si=t=>{if(!idx.has(t)){idx.set(t,sst.length);sst.push(t)}return idx.get(t)};
+ const ser=d=>(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))-Date.UTC(1899,11,30))/864e5;
+ const COL='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ const cell=(c,ref)=>{
+  if(c==null||c==='')return '';
+  if(typeof c==='number')return `<c r="${ref}" s="6"><v>${c}</v></c>`;
+  if(c.d)return `<c r="${ref}" s="2"><v>${ser(c.d)}</v></c>`;
+  const st=typeof c==='object'?c.st:3,v=typeof c==='object'?c.v:c;
+  return `<c r="${ref}" t="s" s="${st}"><v>${si(String(v))}</v></c>`;
+ };
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='http://schemas.openxmlformats.org/';
+ const files=[];
+ sheets.forEach(([,rows,w],i)=>files.push([`xl/worksheets/sheet${i+1}.xml`,H+`<worksheet xmlns="${NS}spreadsheetml/2006/main"><cols>${w.map((x,j)=>`<col min="${j+1}" max="${j+1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,y)=>`<row r="${y+1}">${r.map((c,x)=>cell(c,COL[x]+(y+1))).join('')}</row>`).join('')}</sheetData></worksheet>`]));
+ files.push(['xl/sharedStrings.xml',H+`<sst xmlns="${NS}spreadsheetml/2006/main" count="${sst.length}" uniqueCount="${sst.length}">${sst.map(t=>`<si><t xml:space="preserve">${xe(t)}</t></si>`).join('')}</sst>`]);
+ files.push(['xl/styles.xml',H+`<styleSheet xmlns="${NS}spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF6E3E6"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]);
+ files.push(['xl/workbook.xml',H+`<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><sheets>${sheets.map(([n],i)=>`<sheet name="${xe(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`]);
+ const n=sheets.length;
+ files.push(['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${NS}package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${n+1}" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId${n+2}" Type="${NS}officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>`]);
+ files.push(['_rels/.rels',H+`<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`]);
+ const SS='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ files.unshift(['[Content_Types].xml',H+`<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${SS}sheet.main+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${SS}worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="${SS}styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="${SS}sharedStrings+xml"/></Types>`]);
+ return zip(files,SS+'sheet');
+}
+// ZIP minimal sans compression (méthode « stored ») avec CRC-32
+function zip(files,type){
+ const T=zip.T||(zip.T=Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0}));
+ const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+ const en=new TextEncoder(),now=new Date();
+ const tm=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),dt=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+ const loc=[],cen=[];let off=0;
+ for(const [name,txt] of files){
+  const nm=en.encode(name),data=en.encode(txt),c=crc(data);
+  const h=new DataView(new ArrayBuffer(30));
+  [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,tm,2],[12,dt,2],[14,c,4],[18,data.length,4],[22,data.length,4],[26,nm.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+  const e=new DataView(new ArrayBuffer(46));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,tm,2],[14,dt,2],[16,c,4],[20,data.length,4],[24,data.length,4],[28,nm.length,2],[42,off,4]].forEach(([o,v,s])=>s===4?e.setUint32(o,v,true):e.setUint16(o,v,true));
+  loc.push(h,nm,data);cen.push(e,nm);off+=30+nm.length+data.length;
+ }
+ const size=cen.reduce((a,x)=>a+x.byteLength,0),end=new DataView(new ArrayBuffer(22));
+ [[0,0x06054b50,4],[8,files.length,2],[10,files.length,2],[12,size,4],[16,off,4]].forEach(([o,v,s])=>s===4?end.setUint32(o,v,true):end.setUint16(o,v,true));
+ return new Blob([...loc,...cen,end],{type});
+}
 
 function renderAll(){renderAlert();renderList();renderLetter()}
 renderAll();
