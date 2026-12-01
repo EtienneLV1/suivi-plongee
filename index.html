@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F2F2;--card:#fff;--ink:#221C1D;--mut:#6E6466;--line:#E2DADB;--teal:#C8102E;--tealbg:#ECE6E7;--red:#C8102E;--redbg:#FBE3E7;--ok:#2E7D4F;--okbg:#DDF0E4;--head:#C8102E;--say:#2B2324;
+--veil:#0C090A;--veilink:#fff;--veil-btn:#221C1D;--paper:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141011;--card:#1E1819;--ink:#F2EDED;--mut:#A99D9F;--line:#3A3032;--teal:#EE4058;--tealbg:#2C2425;--red:#FF6B80;--redbg:#3D1620;--ok:#6CCB92;--okbg:#14352290;--head:#8F0B21;--say:#0E0A0B;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#141011;--card:#1E1819;--ink:#F2EDED;--mut:#A99D9F;--line:#3A3032;--teal:#EE4058;--tealbg:#2C2425;--red:#FF6B80;--redbg:#3D1620;--ok:#6CCB92;--okbg:#14352290;--head:#8F0B21;--say:#0E0A0B;color-scheme:dark}
@@ -85,13 +86,19 @@ ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px auto;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
 details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
-.proto>summary{font:700 22px/1.2 "Barlow Condensed",Barlow,sans-serif;margin:-6px 0}
-.proto h3{margin-top:12px}
-.lvl{border-left:4px solid var(--c);background:var(--cbg);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px}
-.lvl.l1{--c:var(--ok);--cbg:var(--okbg)}.lvl.l2{--c:var(--red);--cbg:var(--redbg)}
-.lvl h4{margin:0 0 4px;color:var(--c);font:700 18px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.3px}
-.lvl p{margin:0}
-.lvl ol{padding-left:22px;margin:6px 0 0}
+.fiches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.fiche{display:flex;flex-direction:column;padding:0;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);overflow:hidden;cursor:zoom-in;text-align:left;font:600 15px/1.3 Barlow,sans-serif;touch-action:manipulation}
+.fiche img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top;background:var(--paper)}
+.fiche span{display:block;padding:10px 12px;min-height:44px}
+.viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--veil);color:var(--veilink);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overscroll-behavior:contain}
+.vbar{display:flex;align-items:center;gap:10px;padding:8px 12px;font:600 16px/1.3 Barlow,sans-serif}
+.vbar span{flex:1;min-width:0}
+.vclose{flex:none;min-height:48px;min-width:48px;padding:10px 16px;border:0;border-radius:8px;background:var(--veilink);color:var(--veil-btn);font:700 16px Barlow,sans-serif;cursor:pointer;touch-action:manipulation}
+.vclose:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vzone{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+.vzone img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:var(--paper)}
+.vhint{margin:0;padding:6px 12px 10px;font-size:13px;opacity:.8;text-align:center}
+body.has-viewer{overflow:hidden}
 .grp{margin:18px 0 2px;font:600 13px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 #list>.grp:first-child{margin-top:0}
 .fold{border-top:1px solid var(--line)}
@@ -195,36 +202,14 @@ body.has-install main{padding-bottom:170px}
 
 <section id="tips" hidden>
 <div class="card isp">En cas de symptômes ou d’incident, contactez l’ISP de garde.</div>
-<details class="card proto">
-<summary>Protocoles</summary>
-<h3>Protocole hygiène post-immersion (sapeurs-pompiers spécialistes SAL et SAV)</h3>
-<div class="lvl l1">
-<h4>NIVEAU 1 · RISQUE FAIBLE</h4>
-<p><b>Quand&nbsp;:</b> absence de plaie, combinaison intacte, eau courante.</p>
-<ol>
-<li>Rincer la combinaison avant de la retirer.</li>
-<li>Se déshabiller en zone sale, sans toucher son visage.</li>
-<li><b>Douche savonnée</b>, 3 min minimum, avec un savon pH neutre ou doux, à l’eau potable. Se rendre au centre de secours le plus proche (en cas d’absence de douche portative).</li>
-<li>Rincer les yeux, le nez et la bouche, puis contrôler la peau.</li>
-<li>Désinfecter la combinaison et le matériel avec <b>AbyssNaut</b>, avec des <b>gants à usage unique</b>.</li>
-<li><b>Enregistrer l’immersion dans l’appli.</b></li>
-</ol>
+<div class="card">
+<h2>Fiches pratiques</h2>
+<div class="fiches">
+<button type="button" class="fiche" data-fiche="0"><img src="fiches/protocole-hygiene.jpg" alt="" width="1240" height="1754" loading="lazy"><span>Protocole hygiène post-immersion</span></button>
+<button type="button" class="fiche" data-fiche="1"><img src="fiches/symptomes-leptospirose.jpg" alt="" width="1240" height="1754" loading="lazy"><span>Symptômes de la leptospirose</span></button>
 </div>
-<div class="lvl l2">
-<h4>NIVEAU 2 · RISQUE ++</h4>
-<p><b>Quand&nbsp;:</b> plaie, eau stagnante ou trouble, eau inhalée ou avalée, EPI abîmé.</p>
-<ol>
-<li>Rincer la tenue sur place.</li>
-<li>Se déshabiller en zone sale, sans toucher le visage.</li>
-<li>Premier rinçage à l’eau potable, 1 à 2 min. Se rendre au centre de secours le plus proche (en cas d’absence de douche portative).</li>
-<li><b>Plaie présente avant l’immersion</b>&nbsp;: vérifier l’état du pansement. Retirer le pansement pendant la douche et désinfecter la plaie après la douche.</li>
-<li><b>Douche savonnée</b>, 5 min (Bétadine scrub).</li>
-<li>Rincer les yeux, le nez, la bouche, puis contrôler la peau.</li>
-<li>Désinfecter la combinaison et le matériel avec <b>AbyssNaut</b>, avec des <b>gants à usage unique</b>.</li>
-<li><b>Enregistrer l’immersion dans l’appli.</b></li>
-</ol>
+<p class="small" style="margin:8px 0 0">Touchez une fiche pour l’afficher en grand.</p>
 </div>
-</details>
 <div class="card">
 <div class="say" style="margin:0">Chez le médecin, je dis :<em>« JE SUIS PLONGEUR »</em></div>
 </div>
@@ -255,6 +240,12 @@ body.has-install main{padding-bottom:170px}
 <div class="info">Prototype de démonstration. Il ne remplace ni un avis médical ni les consignes du SSSM. Vos données restent uniquement sur cet appareil.</div>
 </section>
 </main>
+
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+<div class="vbar"><span id="vTitle"></span><button type="button" class="vclose" id="vClose">Fermer ✕</button></div>
+<div class="vzone" id="vzone"><img id="vimg" alt="" draggable="false"></div>
+<p class="vhint">Zoom : écartez deux doigts ou touchez deux fois.</p>
+</div>
 
 <div id="install" class="install" hidden role="dialog" aria-label="Installer l’appli">
 <p id="installTxt"></p>
@@ -433,6 +424,64 @@ $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('#letter').textContent);$('#copied').textContent=' Copié.'}
  catch(e){const r=document.createRange();r.selectNodeContents($('#letter'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copied').textContent=' Texte sélectionné : copiez-le à la main.'}
 };
+
+/* Fiches pratiques : affichage plein écran dans l'appli (pas de nouvel onglet), zoom à deux doigts, fermeture
+   par le bouton, la touche Échap ou le geste retour (Android). Le texte alternatif reprend tout le texte de la fiche. */
+const FICHES=[
+ {src:'fiches/protocole-hygiene.jpg',title:'Protocole hygiène post-immersion',
+  alt:'Fiche « Protocole hygiène post immersion », sapeurs-pompiers spécialistes SAL et SAV. '
+  +'Niveau 1, risque faible : absence de plaie, combinaison intacte, eau courante. 1. Rincer la combinaison avant de la retirer. 2. Se déshabiller en zone sale, sans toucher son visage. 3. Douche savonnée, 3 min minimum, avec un savon pH neutre ou doux, à l’eau potable. Se rendre au centre de secours le plus proche (en cas d’absence de douche portative). 4. Rincer les yeux, le nez et la bouche, puis contrôler la peau. 5. Désinfecter la combinaison et le matériel avec AbyssNaut, avec des gants à usage unique. 6. Enregistrer l’immersion dans l’app. '
+  +'Niveau 2, risque ++ : plaie, eau stagnante ou trouble, eau inhalée ou avalée, EPI abîmé. 1. Rincer la tenue sur place. 2. Se déshabiller en zone sale, sans toucher le visage. 3. Premier rinçage à l’eau potable, 1 à 2 min. Se rendre au centre de secours le plus proche (en cas d’absence de douche portative). 4. Plaie présente avant l’immersion : vérifier l’état du pansement. Retirer le pansement pendant la douche et désinfecter la plaie après la douche. 5. Douche savonnée, 5 min (Bétadine scrub). 6. Rincer les yeux, le nez, la bouche, puis contrôler la peau. 7. Désinfecter la combinaison et le matériel avec AbyssNaut, avec des gants à usage unique. 8. Enregistrer l’immersion dans l’app. '
+  +'Rappel : les symptômes apparaissent le plus souvent entre 1 à 3 semaines après l’exposition. Scanne le QR code pour accéder à l’app de suivi des immersions. Logo du SDIS de la Somme.'},
+ {src:'fiches/symptomes-leptospirose.jpg',title:'Symptômes de la leptospirose',
+  alt:'Affiche « Leptospirose ». La leptospirose est une maladie infectieuse d’origine bactérienne, transmise par contact avec de l’eau contaminée par les déjections de rongeurs. Elle provoque généralement des symptômes similaires à ceux de la grippe, mais peut entraîner des complications graves. '
+  +'Symptômes, illustrés par des dessins : mal de tête, fièvre, frissons, douleurs abdominales, yeux rouges, douleur musculaire et articulaire, diarrhée, éruption cutanée, vomissements. '
+  +'Les symptômes peuvent apparaître entre 1 à 3 semaines après la plongée. L’utilisation de l’application « suivi plongée » peut aider à garder une chronologie afin de faciliter le diagnostic. La vaccination Spirolept ne protège pas contre toutes les souches de la leptospirose. QR code et logo du SDIS de la Somme.'}
+];
+{
+ const V=$('#viewer'),Z=$('#vzone'),I=$('#vimg');
+ let opener=null,st={s:1,x:0,y:0},bw=0,bh=0;
+ const pts=new Map();let g=null,lastTap=0;
+ function fit(){bw=Z.clientWidth;bh=I.naturalWidth?bw*I.naturalHeight/I.naturalWidth:bw*1.414;I.style.width=bw+'px';I.style.height=bh+'px';set(st.s,st.x,st.y)}
+ function set(s,x,y){
+  s=Math.min(5,Math.max(1,s));const W=Z.clientWidth,H=Z.clientHeight,cw=bw*s,ch=bh*s;
+  x=cw<=W?(W-cw)/2:Math.min(0,Math.max(W-cw,x));y=ch<=H?(H-ch)/2:Math.min(0,Math.max(H-ch,y));
+  st={s,x,y};I.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+ }
+ function zoomAt(s,px,py){const k=Math.min(5,Math.max(1,s))/st.s;set(st.s*k,px-(px-st.x)*k,py-(py-st.y)*k)}
+ function open(i,btn){
+  const f=FICHES[i];opener=btn;$('#vTitle').textContent=f.title;I.alt=f.alt;st={s:1,x:0,y:0};
+  I.onload=fit;I.src=f.src;V.hidden=false;document.body.classList.add('has-viewer');
+  if(I.complete)fit();
+  history.pushState({fiche:i},'');
+  $('#vClose').focus();
+ }
+ function close(fromHistory){
+  if(V.hidden)return;
+  V.hidden=true;document.body.classList.remove('has-viewer');pts.clear();g=null;
+  if(!fromHistory&&history.state&&history.state.fiche!=null)history.back();
+  if(opener)opener.focus();
+ }
+ document.querySelectorAll('[data-fiche]').forEach(b=>b.onclick=()=>open(+b.dataset.fiche,b));
+ $('#vClose').onclick=()=>close(false);
+ addEventListener('popstate',()=>close(true));
+ addEventListener('keydown',e=>{if(V.hidden)return;if(e.key==='Escape'){e.preventDefault();close(false)}else if(e.key==='Tab'){e.preventDefault();$('#vClose').focus()}});
+ addEventListener('resize',()=>{if(!V.hidden)fit()});
+ const rel=e=>{const r=Z.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+ Z.addEventListener('pointerdown',e=>{try{Z.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,rel(e));
+  if(pts.size===2){const [a,b]=[...pts.values()];g={d:Math.hypot(a.x-b.x,a.y-b.y),s:st.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,x:st.x,y:st.y}}
+  else if(pts.size===1){const p=rel(e);g={px:p.x,py:p.y,x:st.x,y:st.y};
+   const now=Date.now();if(now-lastTap<300){zoomAt(st.s>1.2?1:2.5,p.x,p.y);lastTap=0;g=null}else lastTap=now}});
+ Z.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!g)return;pts.set(e.pointerId,rel(e));
+  if(pts.size>=2&&g.d){const [a,b]=[...pts.values()];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+   const s=Math.min(5,Math.max(1,g.s*Math.hypot(a.x-b.x,a.y-b.y)/g.d)),k=s/g.s;set(s,mx-(g.mx-g.x)*k,my-(g.my-g.y)*k)}
+  else if(pts.size===1&&g.px!=null){const p=rel(e);set(st.s,g.x+p.x-g.px,g.y+p.y-g.py)}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size===1){const p=[...pts.values()][0];g={px:p.x,py:p.y,x:st.x,y:st.y}}else if(!pts.size)g=null};
+ Z.addEventListener('pointerup',up);Z.addEventListener('pointercancel',up);
+ Z.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e);zoomAt(st.s*(e.deltaY<0?1.2:1/1.2),p.x,p.y)},{passive:false});
+ // Safari iOS : empêche le zoom de toute la page pendant un pincement sur la fiche
+ ['gesturestart','gesturechange'].forEach(t=>Z.addEventListener(t,e=>e.preventDefault()));
+}
 
 /* Export Excel (.xlsx), généré sans librairie. Le nom et le prénom restent uniquement sur cet appareil (clé séparée). */
 const PROFIL='lepto-profil';
