@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F2F2;--card:#fff;--ink:#221C1D;--mut:#6E6466;--line:#E2DADB;--teal:#C8102E;--tealbg:#ECE6E7;--red:#C8102E;--redbg:#FBE3E7;--ok:#2E7D4F;--okbg:#DDF0E4;--head:#C8102E;--say:#2B2324;
---veil:#0C090A;--veilink:#fff;--veil-btn:#221C1D;--paper:#fff;
+--veil:#0C090A;--veilink:#fff;--veil-btn:#221C1D;--paper:#fff;--onhead:#fff;--onhead-line:rgba(255,255,255,.6);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141011;--card:#1E1819;--ink:#F2EDED;--mut:#A99D9F;--line:#3A3032;--teal:#EE4058;--tealbg:#2C2425;--red:#FF6B80;--redbg:#3D1620;--ok:#6CCB92;--okbg:#14352290;--head:#8F0B21;--say:#0E0A0B;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#141011;--card:#1E1819;--ink:#F2EDED;--mut:#A99D9F;--line:#3A3032;--teal:#EE4058;--tealbg:#2C2425;--red:#FF6B80;--redbg:#3D1620;--ok:#6CCB92;--okbg:#14352290;--head:#8F0B21;--say:#0E0A0B;color-scheme:dark}
@@ -32,7 +32,11 @@ nav button{flex:1;background:transparent;border:0;color:rgba(255,255,255,.72);fo
 nav button[aria-selected="true"]{color:#fff;border-color:#fff}
 nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:16px}
-header .in{max-width:720px;margin:0 auto}
+header .in{max-width:720px;margin:0 auto;position:relative}
+header h1,header p{padding-right:64px}
+.fbtn{position:absolute;top:-6px;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:52px;min-height:52px;padding:4px 6px;border:1px solid var(--onhead-line);border-radius:10px;background:transparent;color:var(--onhead);font:600 12px/1 Barlow,sans-serif;cursor:pointer;touch-action:manipulation}
+.fbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fbtn:focus-visible{outline:3px solid var(--onhead);outline-offset:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
 h2{font:700 22px/1.2 "Barlow Condensed",Barlow,sans-serif;margin:0 0 10px}
 h3{font:600 16px Barlow,sans-serif;margin:14px 0 4px}
@@ -99,6 +103,10 @@ details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .vzone img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:var(--paper)}
 .vhint{margin:0;padding:6px 12px 10px;font-size:13px;opacity:.8;text-align:center}
 body.has-viewer{overflow:hidden}
+#viewer{z-index:60}
+.flist{flex:1;overflow:auto;width:100%;max-width:720px;margin:0 auto;padding:4px 16px 16px;-webkit-overflow-scrolling:touch}
+.flist .vhint{padding:12px 0 0}
+.flist .fiche img{aspect-ratio:1240/1754}
 .grp{margin:18px 0 2px;font:600 13px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 #list>.grp:first-child{margin-top:0}
 .fold{border-top:1px solid var(--line)}
@@ -120,6 +128,7 @@ body.has-install main{padding-bottom:170px}
 </head>
 <body>
 <header><div class="in">
+<button type="button" class="fbtn" id="fichesBtn" aria-haspopup="dialog" aria-label="Fiches pratiques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h5"/></svg><span>Fiches</span></button>
 <h1>Suivi immersion</h1>
 <p>Prévention contre la leptospirose</p>
 <nav role="tablist" id="nav">
@@ -203,14 +212,6 @@ body.has-install main{padding-bottom:170px}
 <section id="tips" hidden>
 <div class="card isp">En première intention, en cas de symptômes ou d’incident, contactez l’ISP de garde.</div>
 <div class="card">
-<h2>Fiches pratiques</h2>
-<div class="fiches">
-<button type="button" class="fiche" data-fiche="0"><img src="fiches/protocole-hygiene.jpg" alt="" width="1240" height="1754" loading="lazy"><span>Protocole hygiène post-immersion</span></button>
-<button type="button" class="fiche" data-fiche="1"><img src="fiches/symptomes-leptospirose.jpg" alt="" width="1240" height="1754" loading="lazy"><span>Symptômes de la leptospirose</span></button>
-</div>
-<p class="small" style="margin:8px 0 0">Touchez une fiche pour l’afficher en grand.</p>
-</div>
-<div class="card">
 <div class="say" style="margin:0">Chez le médecin, je dis :<em>« JE SUIS PLONGEUR »</em></div>
 </div>
 <div class="card">
@@ -240,6 +241,17 @@ body.has-install main{padding-bottom:170px}
 <div class="info">Prototype de démonstration. Il ne remplace ni un avis médical ni les consignes du SSSM. Vos données restent uniquement sur cet appareil.</div>
 </section>
 </main>
+
+<div id="fichesDlg" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="fTitle">
+<div class="vbar"><span id="fTitle">Fiches pratiques</span><button type="button" class="vclose" id="fClose">Fermer ✕</button></div>
+<div class="flist">
+<div class="fiches">
+<button type="button" class="fiche" data-fiche="0"><img src="fiches/protocole-hygiene.jpg" alt="" width="1240" height="1754" loading="lazy"><span>Protocole hygiène post-immersion</span></button>
+<button type="button" class="fiche" data-fiche="1"><img src="fiches/symptomes-leptospirose.jpg" alt="" width="1240" height="1754" loading="lazy"><span>Symptômes de la leptospirose</span></button>
+</div>
+<p class="vhint">Touchez une fiche pour l’afficher en grand.</p>
+</div>
+</div>
 
 <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
 <div class="vbar"><span id="vTitle"></span><button type="button" class="vclose" id="vClose">Fermer ✕</button></div>
@@ -466,23 +478,43 @@ const FICHES=[
   st={s,x,y};I.style.transform=`translate(${x}px,${y}px) scale(${s})`;
  }
  function zoomAt(s,px,py){const k=Math.min(5,Math.max(1,s))/st.s;set(st.s*k,px-(px-st.x)*k,py-(py-st.y)*k)}
+ // Deux niveaux : la liste des fiches (bouton « Fiches » de l'en-tête, accessible depuis tous les onglets), puis la fiche en grand.
+ // Chaque niveau ajoute une entrée d'historique : le geste retour referme le niveau du dessus.
+ const D=$('#fichesDlg');let listOpener=null,skipPop=false;
+ const lock=()=>document.body.classList.toggle('has-viewer',!V.hidden||!D.hidden);
+ const back=()=>{if(history.state&&history.state.layer){skipPop=true;history.back()}};
+ function openList(btn){listOpener=btn;D.hidden=false;lock();history.pushState({layer:'fiches'},'');$('#fClose').focus()}
+ function closeList(fromHistory){
+  if(D.hidden)return;
+  D.hidden=true;lock();if(!fromHistory)back();
+  if(listOpener)listOpener.focus();
+ }
  function open(i,btn){
   const f=FICHES[i];opener=btn;$('#vTitle').textContent=f.title;I.alt=f.alt;st={s:1,x:0,y:0};
-  I.onload=fit;I.src=f.src;V.hidden=false;document.body.classList.add('has-viewer');
+  I.onload=fit;I.src=f.src;V.hidden=false;lock();
   if(I.complete)fit();
-  history.pushState({fiche:i},'');
+  history.pushState({layer:'fiche'},'');
   $('#vClose').focus();
  }
  function close(fromHistory){
   if(V.hidden)return;
-  V.hidden=true;document.body.classList.remove('has-viewer');pts.clear();g=null;
-  if(!fromHistory&&history.state&&history.state.fiche!=null)history.back();
+  V.hidden=true;lock();pts.clear();g=null;
+  if(!fromHistory)back();
   if(opener)opener.focus();
  }
+ $('#fichesBtn').onclick=()=>openList($('#fichesBtn'));
+ $('#fClose').onclick=()=>closeList(false);
  document.querySelectorAll('[data-fiche]').forEach(b=>b.onclick=()=>open(+b.dataset.fiche,b));
  $('#vClose').onclick=()=>close(false);
- addEventListener('popstate',()=>close(true));
- addEventListener('keydown',e=>{if(V.hidden)return;if(e.key==='Escape'){e.preventDefault();close(false)}else if(e.key==='Tab'){e.preventDefault();$('#vClose').focus()}});
+ addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}if(!V.hidden)close(true);else closeList(true)});
+ addEventListener('keydown',e=>{
+  const L=!V.hidden?V:!D.hidden?D:null;if(!L)return;
+  if(e.key==='Escape'){e.preventDefault();L===V?close(false):closeList(false)}
+  else if(e.key==='Tab'){ // le focus reste dans la fenêtre ouverte
+   const f=[...L.querySelectorAll('button')],i=f.indexOf(document.activeElement);
+   e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+  }
+ });
  addEventListener('resize',()=>{if(!V.hidden)fit()});
  const rel=e=>{const r=Z.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
  Z.addEventListener('pointerdown',e=>{try{Z.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,rel(e));
