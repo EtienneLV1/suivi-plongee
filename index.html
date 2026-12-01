@@ -209,11 +209,11 @@ body.has-install main{padding-bottom:170px}
 <h3>Après</h3>
 <ul><li>Ne touchez pas vos yeux avant de vous être lavé.</li><li>Portez des gants à usage unique pour rincer et manipuler le matériel potentiellement souillé.</li><li>Prenez une douche en suivant le protocole (Bétadine scrub).</li><li>Nettoyez le matériel selon le protocole du service.</li><li>Désinfectez immédiatement toute plaie.</li><li>Ne mangez, ne buvez et ne fumez pas avant d’avoir terminé.</li><li>Notez l’immersion dans l’appli.</li></ul>
 <h3>Vaccination</h3>
-<ul><li>Rappel du vaccin Spirolept tous les 2 ans. Vérifiez la date de votre dernier rappel auprès du SSSM.</li></ul>
+<ul><li>Rappel du vaccin Spirolept tous les 2 ans. Vérifiez la date de votre dernier rappel auprès du SSSM.</li><li>La vaccination Spirolept ne protège pas contre toutes les souches de la leptospirose.</li></ul>
 </div>
 <div class="card">
 <h2>Les symptômes à surveiller</h2>
-<ul><li>Fièvre brutale, frissons</li><li>Maux de tête, douleurs musculaires (surtout les mollets)</li><li>Fatigue intense, nausées, yeux rouges, éruption</li></ul>
+<ul><li>Fièvre brutale, frissons</li><li>Maux de tête, douleurs musculaires (surtout les mollets)</li><li>Fatigue intense, nausées, yeux rouges, éruption</li><li>Douleurs abdominales, douleurs articulaires</li><li>Vomissements, diarrhée</li></ul>
 <p>Ils apparaissent le plus souvent entre 1 et 3 semaines après l’exposition, parfois un peu plus tard.</p>
 <div class="alert" style="margin-bottom:0"><strong>Urgences si…</strong>Jaunisse, urines foncées ou très rares, difficulté à respirer, saignements.</div>
 </div>
@@ -250,7 +250,7 @@ const fmt=s=>P(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'
 const short=s=>P(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 const TODAY=iso(new Date());
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SYM=['Fièvre ou frissons','Maux de tête','Douleurs musculaires (mollets)','Fatigue intense','Yeux rouges','Éruption cutanée','Nausées ou vomissements','Jaunisse ou urines foncées','Urines très rares','Difficulté à respirer','Saignements'];
+const SYM=['Fièvre ou frissons','Maux de tête','Douleurs musculaires (mollets)','Fatigue intense','Yeux rouges','Éruption cutanée','Nausées ou vomissements','Douleurs abdominales','Diarrhée','Jaunisse ou urines foncées','Urines très rares','Difficulté à respirer','Saignements'];
 let selDive=null,selDay=null,pendingDel=null;
 function msg(t){$('#msg').textContent=t}
 
