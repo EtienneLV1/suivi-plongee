@@ -81,6 +81,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
 .thumb{display:block;width:72px;border-radius:6px;margin-top:6px;cursor:zoom-in}
 .thumb.big{width:100%;max-width:320px;cursor:zoom-out}
 .say{border:1px solid var(--line)}
+.isp{border-left:4px solid var(--red);font:600 17px/1.35 Barlow,sans-serif;padding:14px 16px}
+.isp span{color:var(--red)}
 .install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;max-width:696px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .install p{margin:0 0 10px;font-size:15px}
 .install svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -153,6 +155,7 @@ body.has-install main{padding-bottom:170px}
 </section>
 
 <section id="tips" hidden>
+<div class="card isp"><span>Attention&nbsp;:</span> contacter l’ISP de garde</div>
 <div class="card">
 <div class="say">Chez le médecin, je dis :<em>« JE SUIS PLONGEUR »</em></div>
 <p style="margin-top:0">Une leptospirose ressemble à une grippe. Si votre médecin ne sait pas que vous plongez en eau douce, il peut passer à côté.</p>
