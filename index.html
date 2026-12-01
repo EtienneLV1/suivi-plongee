@@ -272,7 +272,7 @@ const fmt=s=>P(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'
 const short=s=>P(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 const TODAY=iso(new Date());
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SYM=['Fièvre ou frissons','Maux de tête','Douleurs musculaires (mollets)','Fatigue intense','Yeux rouges','Éruption cutanée','Nausées ou vomissements','Douleurs abdominales','Diarrhée','Ictère / jaunisse','Urines foncées et odorantes','Urines très rares','Difficulté à respirer','Saignements'];
+const SYM=['Fièvre ou frissons','Maux de tête','Douleurs musculaires (mollets)','Fatigue intense','Yeux rouges','Éruption cutanée','Nausées ou vomissements','Douleurs abdominales','Diarrhée','Ictère / jaunisse','Urines foncées et odorantes','Difficulté à respirer','Saignements'];
 let selDive=null,selDay=null,pendingDel=null;
 function msg(t){$('#msg').textContent=t}
 
