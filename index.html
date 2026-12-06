@@ -187,8 +187,8 @@ body.has-install main{padding-bottom:170px}
 <div id="prev"></div>
 <p class="small" style="margin:6px 0 0">La photo reste uniquement sur cet appareil.</p>
 </div>
-<label class="chk"><input type="checkbox" name="circ" value="Incident"> Incident</label>
-<label class="chk"><input type="checkbox" name="circ" value="Eau inhalée / avalée"> Eau inhalée / avalée</label>
+<label class="chk"><input type="checkbox" name="circ" value="Incident" data-sub="incs"> Incident</label>
+<div class="sub" id="incs" hidden><label for="incPrec">Précisez (facultatif)</label><input id="incPrec" placeholder="Ex. remontée rapide, emmêlement, choc"></div>
 <label class="chk"><input type="checkbox" name="circ" value="EPI défectueux / déchiré"> EPI défectueux / déchiré</label>
 <label for="n">Notes</label><textarea id="n" rows="2" placeholder="Facultatif"></textarea>
 <p id="msg" class="small" role="alert" style="color:var(--red);margin:8px 0 0"></p>
@@ -388,7 +388,7 @@ function item(v){
   const symTxt=sd.length?`<small>Symptômes notés : ${sd.map(d=>`${short(d)} : ${S.sym[d].length?esc(S.sym[d].join(', ').toLowerCase()):'rien à signaler'}`).join(' ; ')}</small>`:'';
   const ap=v.avantPlaie;
   const avTxt=(v.avant||[]).length?`<small>Avant l’immersion : ${esc(avantItems(v).join(' · '))}</small>${ap&&(ap.ou||ap.how)?`<small>${ap.ou?'Où : '+esc(ap.ou):''}${ap.ou&&ap.how?' · ':''}${ap.how?'Comment : '+esc(ap.how):''}</small>`:''}${ap&&ap.photo?`<img class="thumb" src="${ap.photo}" alt="Photo (avant l’immersion), touchez pour agrandir">`:''}`:'';
-  return `<div class="dive"><div><b>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</b><small>${esc(v.eau)} · ${v.min} min</small><small class="${left>=0?'on':''}">${st}</small>${symTxt}${avTxt}<div>${(v.epi||[]).map(e=>`<span class="tag">${esc(e)}</span>`).join('')}${circTags(v).map(c=>`<span class="tag r">${esc(c)}</span>`).join('')}</div>${v.incd&&(v.incd.ou||v.incd.how)?`<small>${v.incd.ou?'Où : '+esc(v.incd.ou):''}${v.incd.ou&&v.incd.how?' · ':''}${v.incd.how?'Comment : '+esc(v.incd.how):''}</small>`:''}${v.incd&&v.incd.photo?`<img class="thumb" src="${v.incd.photo}" alt="Photo de la plaie, touchez pour agrandir">`:''}${v.note?`<small>${esc(v.note)}</small>`:''}</div><button class="btn ${pendingDel===v.id?'':'ghost '}sm" data-del="${v.id}" aria-label="Supprimer l’immersion du ${fmt(v.date)}">${pendingDel===v.id?'Confirmer ?':'Supprimer'}</button></div>`;
+  return `<div class="dive"><div><b>${fmt(v.date)} · ${esc(v.lieu)||'Lieu non précisé'}</b><small>${esc(v.eau)} · ${v.min} min</small><small class="${left>=0?'on':''}">${st}</small>${symTxt}${avTxt}<div>${(v.epi||[]).map(e=>`<span class="tag">${esc(e)}</span>`).join('')}${circTags(v).map(c=>`<span class="tag r">${esc(c)}</span>`).join('')}</div>${v.incPrec?`<small>Incident : ${esc(v.incPrec)}</small>`:''}${v.incd&&(v.incd.ou||v.incd.how)?`<small>${v.incd.ou?'Où : '+esc(v.incd.ou):''}${v.incd.ou&&v.incd.how?' · ':''}${v.incd.how?'Comment : '+esc(v.incd.how):''}</small>`:''}${v.incd&&v.incd.photo?`<img class="thumb" src="${v.incd.photo}" alt="Photo de la plaie, touchez pour agrandir">`:''}${v.note?`<small>${esc(v.note)}</small>`:''}</div><button class="btn ${pendingDel===v.id?'':'ghost '}sm" data-del="${v.id}" aria-label="Supprimer l’immersion du ${fmt(v.date)}">${pendingDel===v.id?'Confirmer ?':'Supprimer'}</button></div>`;
 }
 // Beaucoup d'immersions : regroupement repliable par année puis par mois.
 // Le contenu d'un groupe n'est construit qu'à son ouverture ; l'état ouvert/fermé est gardé entre deux affichages.
@@ -428,12 +428,13 @@ $('#add').onclick=()=>{
  const avantPlaie=avant.includes(PEAU)&&(aou||ahow||photoAv)?{ou:aou,how:ahow,photo:photoAv}:null;
  S.dives.push({id:String(Date.now()),date,min:+$('#m').value||0,lieu:$('#l').value.trim(),eau:$('#w').value,
   epi:[...document.querySelectorAll('input[name=epi]:checked')].map(c=>c.value),inc:circ.length>0,incd:plaie?{moment:document.querySelector('input[name=mom]:checked').value,ou:$('#iou').value.trim(),how:$('#ihow').value.trim(),photo:photo}:null,circ,
+  incPrec:circ.includes('Incident')?$('#incPrec').value.trim():'',
   avant,avantPrec,avantPlaie,note:$('#n').value.trim()});
  if(!save()){S.dives.pop();msg('Enregistrement impossible : stockage plein. Retirez la photo et réessayez.');return}
  msg('');$('#l').value='';$('#n').value='';$('#inc').checked=false;$('#incbox').hidden=true;$('#iou').value='';$('#ihow').value='';$('#ph').value='';$('#prev').innerHTML='';photo=null;document.querySelectorAll('input[name=mom]').forEach(c=>c.checked=false);
  document.querySelectorAll('input[name=epi],input[name=circ],input[name=avant]').forEach(c=>c.checked=false);
  document.querySelectorAll('.sub').forEach(b=>b.hidden=true);
- document.querySelectorAll('[data-prec],#aou,#ahow').forEach(i=>i.value='');
+ document.querySelectorAll('[data-prec],#aou,#ahow,#incPrec').forEach(i=>i.value='');
  $('#ph2').value='';$('#prev2').innerHTML='';photoAv=null;
  selDive=sorted()[0].id;
  renderAll();
@@ -486,7 +487,7 @@ function renderLetter(){
  if(last){
   t+=`\nMa dernière immersion date du ${fmt(last.date)} (${last.eau.toLowerCase()}${last.lieu?', '+last.lieu:''}, ${last.min} min).`;
   if((last.avant||[]).length)t+='\nAvant l’immersion : '+avantItems(last,'msg').map(s=>s[0].toLowerCase()+s.slice(1)).join(', ')+'.';
-  if(isNewCirc(last)){const q=last.incd;if(last.circ.length)t+='\nLors de ma dernière immersion : '+last.circ.map(c=>c==='Plaie'?(q?(q.moment==='avant'?'plaie déjà présente avant l’immersion':'plaie survenue pendant l’immersion')+(q.ou?' ('+q.ou+')':''):'plaie'):(c.startsWith('EPI')?c:c.toLowerCase())).join(', ')+'.'}
+  if(isNewCirc(last)){const q=last.incd;if(last.circ.length)t+='\nLors de ma dernière immersion : '+last.circ.map(c=>c==='Plaie'?(q?(q.moment==='avant'?'plaie déjà présente avant l’immersion':'plaie survenue pendant l’immersion')+(q.ou?' ('+q.ou+')':''):'plaie'):c==='Incident'&&last.incPrec?'incident ('+last.incPrec+')':(c.startsWith('EPI')?c:c.toLowerCase())).join(', ')+'.'}
   else if(last.inc){const q=last.incd;t+=q?(q.moment==='avant'?'\nJ’avais une plaie avant l’immersion':'\nJ’ai eu une plaie ou un incident pendant l’immersion')+(q.ou?' ('+q.ou+')':'')+'.':'\nIl y a eu une plaie, une déchirure d’EPI ou de l’eau avalée.'}
  }
  const a=alerts();
@@ -635,7 +636,7 @@ function xlsx(nom,prenom,p){
  for(const v of dv){
   const q=v.incd,nw=isNewCirc(v);
   imm.push([{d:v.date},+v.min||0,v.lieu,v.eau,(v.epi||[]).join(', '),avantItems(v,true).join(' ; '),
-   nw?v.circ.join(', '):(v.inc?'Plaie ou incident (ancienne saisie)':''),
+   nw?v.circ.map(c=>c==='Incident'&&v.incPrec?`Incident (${v.incPrec})`:c).join(', '):(v.inc?'Plaie ou incident (ancienne saisie)':''),
    q?(q.moment==='avant'?'Avant':'Pendant'):(v.inc&&!nw?'Non précisé':'Non'),
    q?q.ou:'',q?q.how:'',q&&q.photo?'Oui':'Non',v.note,{d:add(v.date,WIN)},
    days.filter(d=>S.sym[d].length&&near(d,v)).map(d=>dmy(d)+' : '+S.sym[d].join(', ').toLowerCase()).join(' ; ')]);
