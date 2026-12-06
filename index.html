@@ -90,10 +90,6 @@ ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px auto;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
 details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
-.fiches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.fiche{display:flex;flex-direction:column;padding:0;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);overflow:hidden;cursor:zoom-in;text-align:left;font:600 15px/1.3 Barlow,sans-serif;touch-action:manipulation}
-.fiche img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top;background:var(--paper)}
-.fiche span{display:block;padding:10px 12px;min-height:44px}
 .viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--veil);color:var(--veilink);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overscroll-behavior:contain}
 .vbar{display:flex;align-items:center;gap:10px;padding:8px 12px;font:600 16px/1.3 Barlow,sans-serif}
 .vbar span{flex:1;min-width:0}
@@ -104,11 +100,8 @@ details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .vhint{margin:0;padding:6px 12px 10px;font-size:13px;opacity:.8;text-align:center}
 body.has-viewer{overflow:hidden}
 #viewer{z-index:60}
-.flist{flex:1;overflow:auto;width:100%;max-width:720px;margin:0 auto;padding:4px 16px 16px;-webkit-overflow-scrolling:touch}
-.flist .vhint{padding:12px 0 0}
 .sub{border-left:4px solid var(--teal);padding:4px 0 8px 12px;margin:2px 0 6px}
 .sub label:first-child{margin-top:4px}
-.flist .fiche img{aspect-ratio:1240/1754}
 .grp{margin:18px 0 2px;font:600 13px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 #list>.grp:first-child{margin-top:0}
 .fold{border-top:1px solid var(--line)}
@@ -130,7 +123,7 @@ body.has-install main{padding-bottom:170px}
 </head>
 <body>
 <header><div class="in">
-<button type="button" class="fbtn" id="fichesBtn" aria-haspopup="dialog" aria-label="Fiches pratiques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h5"/></svg><span>Fiches</span></button>
+<button type="button" class="fbtn" id="fichesBtn" aria-haspopup="dialog" aria-label="Fiches : symptômes de la leptospirose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h5"/></svg><span>Fiches</span></button>
 <h1>Suivi immersion</h1>
 <p>Prévention contre la leptospirose</p>
 <nav role="tablist" id="nav">
@@ -261,17 +254,6 @@ body.has-install main{padding-bottom:170px}
 <div class="info">Prototype de démonstration. Il ne remplace ni un avis médical ni les consignes du SSSM. Vos données restent uniquement sur cet appareil.</div>
 </section>
 </main>
-
-<div id="fichesDlg" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="fTitle">
-<div class="vbar"><span id="fTitle">Fiches pratiques</span><button type="button" class="vclose" id="fClose">Fermer ✕</button></div>
-<div class="flist">
-<div class="fiches">
-<button type="button" class="fiche" data-fiche="0"><img src="fiches/protocole-hygiene.jpg" alt="" width="1240" height="1754" loading="lazy"><span>Protocole hygiène post-immersion</span></button>
-<button type="button" class="fiche" data-fiche="1"><img src="fiches/symptomes-leptospirose.jpg" alt="" width="1240" height="1754" loading="lazy"><span>Symptômes de la leptospirose</span></button>
-</div>
-<p class="vhint">Touchez une fiche pour l’afficher en grand.</p>
-</div>
-</div>
 
 <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
 <div class="vbar"><span id="vTitle"></span><button type="button" class="vclose" id="vClose">Fermer ✕</button></div>
@@ -506,11 +488,6 @@ $('#copy').onclick=async()=>{
 /* Fiches pratiques : affichage plein écran dans l'appli (pas de nouvel onglet), zoom à deux doigts, fermeture
    par le bouton, la touche Échap ou le geste retour (Android). Le texte alternatif reprend tout le texte de la fiche. */
 const FICHES=[
- {src:'fiches/protocole-hygiene.jpg',title:'Protocole hygiène post-immersion',
-  alt:'Fiche « Protocole hygiène post immersion », sapeurs-pompiers spécialistes SAL et SAV. '
-  +'Niveau 1, risque faible : absence de plaie, combinaison intacte, eau courante. 1. Rincer la combinaison avant de la retirer. 2. Se déshabiller en zone sale, sans toucher son visage. 3. Douche savonnée, 3 min minimum, avec un savon pH neutre ou doux, à l’eau potable. Se rendre au centre de secours le plus proche (en cas d’absence de douche portative). 4. Rincer les yeux, le nez et la bouche, puis contrôler la peau. 5. Désinfecter la combinaison et le matériel avec AbyssNaut, avec des gants à usage unique. 6. Enregistrer l’immersion dans l’app. '
-  +'Niveau 2, risque ++ : plaie, eau stagnante ou trouble, eau inhalée ou avalée, EPI abîmé. 1. Rincer la tenue sur place. 2. Se déshabiller en zone sale, sans toucher le visage. 3. Premier rinçage à l’eau potable, 1 à 2 min. Se rendre au centre de secours le plus proche (en cas d’absence de douche portative). 4. Plaie présente avant l’immersion : vérifier l’état du pansement. Retirer le pansement pendant la douche et désinfecter la plaie après la douche. 5. Douche savonnée, 5 min (Bétadine scrub). 6. Rincer les yeux, le nez, la bouche, puis contrôler la peau. 7. Désinfecter la combinaison et le matériel avec AbyssNaut, avec des gants à usage unique. 8. Enregistrer l’immersion dans l’app. '
-  +'Rappel : les symptômes apparaissent le plus souvent entre 1 à 3 semaines après l’exposition. Scanne le QR code pour accéder à l’app de suivi des immersions. Logo du SDIS de la Somme.'},
  {src:'fiches/symptomes-leptospirose.jpg',title:'Symptômes de la leptospirose',
   alt:'Affiche « Leptospirose ». La leptospirose est une maladie infectieuse d’origine bactérienne, transmise par contact avec de l’eau contaminée par les déjections de rongeurs. Elle provoque généralement des symptômes similaires à ceux de la grippe, mais peut entraîner des complications graves. '
   +'Symptômes, illustrés par des dessins : mal de tête, fièvre, frissons, douleurs abdominales, yeux rouges, douleur musculaire et articulaire, diarrhée, éruption cutanée, vomissements. '
@@ -527,17 +504,11 @@ const FICHES=[
   st={s,x,y};I.style.transform=`translate(${x}px,${y}px) scale(${s})`;
  }
  function zoomAt(s,px,py){const k=Math.min(5,Math.max(1,s))/st.s;set(st.s*k,px-(px-st.x)*k,py-(py-st.y)*k)}
- // Deux niveaux : la liste des fiches (bouton « Fiches » de l'en-tête, accessible depuis tous les onglets), puis la fiche en grand.
- // Chaque niveau ajoute une entrée d'historique : le geste retour referme le niveau du dessus.
- const D=$('#fichesDlg');let listOpener=null,skipPop=false;
- const lock=()=>document.body.classList.toggle('has-viewer',!V.hidden||!D.hidden);
+ // Le bouton « Fiches » de l'en-tête (accessible depuis tous les onglets) ouvre directement la fiche en grand.
+ // L'ouverture ajoute une entrée d'historique : le geste retour referme la fiche.
+ let skipPop=false;
+ const lock=()=>document.body.classList.toggle('has-viewer',!V.hidden);
  const back=()=>{if(history.state&&history.state.layer){skipPop=true;history.back()}};
- function openList(btn){listOpener=btn;D.hidden=false;lock();history.pushState({layer:'fiches'},'');$('#fClose').focus()}
- function closeList(fromHistory){
-  if(D.hidden)return;
-  D.hidden=true;lock();if(!fromHistory)back();
-  if(listOpener)listOpener.focus();
- }
  function open(i,btn){
   const f=FICHES[i];opener=btn;$('#vTitle').textContent=f.title;I.alt=f.alt;st={s:1,x:0,y:0};
   I.onload=fit;I.src=f.src;V.hidden=false;lock();
@@ -551,18 +522,13 @@ const FICHES=[
   if(!fromHistory)back();
   if(opener)opener.focus();
  }
- $('#fichesBtn').onclick=()=>openList($('#fichesBtn'));
- $('#fClose').onclick=()=>closeList(false);
- document.querySelectorAll('[data-fiche]').forEach(b=>b.onclick=()=>open(+b.dataset.fiche,b));
+ $('#fichesBtn').onclick=()=>open(0,$('#fichesBtn'));
  $('#vClose').onclick=()=>close(false);
- addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}if(!V.hidden)close(true);else closeList(true)});
+ addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}close(true)});
  addEventListener('keydown',e=>{
-  const L=!V.hidden?V:!D.hidden?D:null;if(!L)return;
-  if(e.key==='Escape'){e.preventDefault();L===V?close(false):closeList(false)}
-  else if(e.key==='Tab'){ // le focus reste dans la fenêtre ouverte
-   const f=[...L.querySelectorAll('button')],i=f.indexOf(document.activeElement);
-   e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
-  }
+  if(V.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();close(false)}
+  else if(e.key==='Tab'){e.preventDefault();$('#vClose').focus()} // le focus reste dans la fenêtre ouverte
  });
  addEventListener('resize',()=>{if(!V.hidden)fit()});
  const rel=e=>{const r=Z.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};

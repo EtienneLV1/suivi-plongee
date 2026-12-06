@@ -1,7 +1,7 @@
 // Mode hors ligne : la page reste utilisable sans réseau (au bord de l'eau).
 // Après chaque mise à jour du site, change le numéro de version ci-dessous.
-const CACHE = 'suivi-plongee-v5';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './fiches/protocole-hygiene.jpg', './fiches/symptomes-leptospirose.jpg'];
+const CACHE = 'suivi-plongee-v6';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './fiches/symptomes-leptospirose.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
