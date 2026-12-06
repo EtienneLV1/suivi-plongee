@@ -360,7 +360,7 @@ function renderList(){
  if(!l.length){$('#list').innerHTML='<div class="empty">Aucune immersion enregistrée. Ajoutez la première ci-dessus.</div>';return}
  const on=l.filter(isOn),done=l.filter(v=>!isOn(v));
  let h=`<h3 class="grp">En cours de surveillance (${on.length})</h3>`+(on.length?on.map(item).join(''):'<div class="empty">Aucune immersion en cours de surveillance.</div>');
- if(done.length)h+=`<h3 class="grp">Surveillance terminée (${done.length})</h3>`+years(done).map(y=>{const n=done.filter(v=>v.date.startsWith(y)).length;return fold('y'+y,`${y} · ${n} immersion${n>1?'s':''}`,y===TODAY.slice(0,4),()=>yearBody(y,done))}).join('');
+ if(done.length)h+=`<h3 class="grp">Surveillance terminée (${done.length})</h3>`+years(done).map(y=>{const n=done.filter(v=>v.date.startsWith(y)).length;return fold('y'+y,`${y} · ${n} immersion${n>1?'s':''}`,false,()=>yearBody(y,done))}).join('');
  $('#list').innerHTML=h;
 }
 function item(v){

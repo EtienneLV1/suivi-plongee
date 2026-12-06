@@ -1,6 +1,6 @@
 // Mode hors ligne : la page reste utilisable sans réseau (au bord de l'eau).
 // Après chaque mise à jour du site, change le numéro de version ci-dessous.
-const CACHE = 'suivi-plongee-v6';
+const CACHE = 'suivi-plongee-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './fiches/symptomes-leptospirose.jpg'];
 
 self.addEventListener('install', e => {
